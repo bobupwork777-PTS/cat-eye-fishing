@@ -22,7 +22,7 @@ A complete, standalone redesign of **the homepage only** for [Cat Eye Fishing](h
 
 ## Content and scope
 
-The project preserves the original homepage's current fishing descriptions, activity types, original four hero slide topics, phone number, email, photo subjects and links. The source was the live homepage retrieved on December 24, 2026.
+This revision preserves the supplied homepage's fishing descriptions, activity types, original four hero slide topics, phone number, email and links. New visual treatment uses separate, original catch photographs from the project in a split-screen carousel rather than the original panoramic composites. The source was the live homepage retrieved on December 24, 2026.
 
 The two mismatched activity headings on the old home page were aligned with their proper content and destinations. A third activity card highlights existing ice fishing; the existing Fishing Packages item has its own section. The current site's four-season description, red river catfishing paragraphs, and fall, ice, and spring/fall walleye descriptions are retained. Repeated calls to action and gallery images have been reorganized; introductory lines and button labels are adapted to the redesigned layout.
 
@@ -36,10 +36,18 @@ Before publishing, review photos, season availability, claims, booking details a
 
 ## Design tokens
 
-- Forest green `#142822`
-- Deep green `#0D1F1A`
-- Golden brown `#C89146`
-- Warm ivory `#F4F1E8`
-- Charcoal `#202322`
+- Pine green `#172B25`
+- Deep green `#10201C`
+- Amber `#EFAA63`
+- Warm ivory `#F7F5EF`
+- Rust `#91512C`
 
 The site honors reduced-motion preferences. The slideshow can be paused and automatically pauses when hovered or focused.
+
+## This redesign
+
+Updated navigation, split-screen hero, trip cards, story and seasonal layouts, gallery, booking section and footer. The project remains standalone; no dependencies have been added. All supplied assets are retained. Git metadata is intentionally excluded from the distributable archive.
+
+## Booking section update
+
+The booking call-to-action now uses a generated scenic river illustration (booking-river.jpg) rather than the original water-texture banner, with a responsive left-aligned layout and existing booking, telephone and email links. The image is illustrative, not a documentary photo of the actual outfitter.

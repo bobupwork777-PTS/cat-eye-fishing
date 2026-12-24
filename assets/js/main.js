@@ -16,7 +16,7 @@
     menu.setAttribute('aria-expanded', String(isOpen));
   });
   qa('a', nav).forEach(link => link.addEventListener('click', closeMenu));
-  window.addEventListener('resize', () => { if (innerWidth > 980) closeMenu(); });
+  window.addEventListener('resize', () => { if (innerWidth > 1160) closeMenu(); });
   const dropdownBtn = q('.nav-toggle-sub');
   const dropdownItem = dropdownBtn?.closest('.nav-item');
   const closeDropdown = () => {
