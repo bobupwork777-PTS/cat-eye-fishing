@@ -615,7 +615,7 @@
 
     .lead-photo {
       grid-column: 2;
-      grid-row: 1 / span 2;
+      grid-row: 2;
       margin: 0;
       overflow: hidden;
       border-radius: 32px
@@ -630,14 +630,14 @@
     .lead-title {
       align-self: end;
       font-weight: 800;
-      font-size: clamp(38px, 4.4vw, 78px);
+      font-size: clamp(38px, 5vw, 84px);
       line-height: .98;
       letter-spacing: -.035em;
       white-space: nowrap
     }
 
-    .lead-title span {
-      display: block
+    .lead-title {
+      grid-column: 1 / -1
     }
 
     .lead-title span:last-child {
@@ -645,7 +645,7 @@
     }
 
     .lead-text {
-      align-self: start;
+      align-self: center;
       max-width: 560px
     }
 
@@ -732,7 +732,7 @@
       }
 
       .lead-title {
-        font-size: clamp(38px, 11.5vw, 84px)
+        font-size: clamp(22px, 7.9vw, 72px)
       }
 
       .lead-text {
@@ -2653,6 +2653,269 @@
         align-items: center
       }
     }
+
+    /* Facebook card for tablets and phones. */
+    .fb-card {
+      display: none
+    }
+
+    @media(max-width:1100px) {
+      .fbw .feed {
+        display: none
+      }
+
+      .fb-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 20px 24px;
+        padding: 22px 26px;
+        background: #fff;
+        color: var(--ink);
+        border-radius: 18px;
+        text-decoration: none;
+        font-size: 15px;
+        line-height: 1.5
+      }
+
+      .fb-about b {
+        display: block;
+        color: var(--navy);
+        font-size: 20px;
+        line-height: 1.3;
+        margin-bottom: 3px
+      }
+
+      .fb-go {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 11px 20px;
+        border-radius: 12px;
+        background: var(--teal);
+        color: #fff;
+        font-weight: 700;
+        white-space: nowrap
+      }
+
+      .fb-card:hover .fb-go {
+        background: var(--navy)
+      }
+    }
+
+    @media(max-width:767px) {
+      .fb-card {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        text-align: center;
+        gap: 14px;
+        padding: 24px 20px
+      }
+
+      .fb-go {
+        width: 100%
+      }
+    }
+
+    .k3 {
+      background: #dbe8e3
+    }
+
+    article h2 {
+      font-size: var(--font-h3);
+      line-height: 1.18;
+      margin-bottom: 20px
+    }
+
+    .pair .ph img.fill {
+      object-fit: cover
+    }
+
+    /* No single words left alone on a line. */
+    p, .cols span, .fb-about, .chips span {
+      text-wrap: pretty
+    }
+
+    h1, h2, h3, main h2, .sheet h2, .fbk h2, .review-card h3, .chips b {
+      text-wrap: balance
+    }
+
+    @media(max-width:767px) {
+      .hero .chips {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .hero .chips button {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 7px;
+        min-height: 46px
+      }
+
+      .hero .chips img {
+        width: 36px;
+        height: 36px;
+        aspect-ratio: 1;
+        border-radius: 8px
+      }
+
+      .hero .chips b,
+      .hero .chips span b {
+        font-size: clamp(9.8px, 2.8vw, 14px);
+        text-align: left;
+        overflow-wrap: normal
+      }
+    }
+
+    /* Phones: one photo per row in the walleye cards. */
+    @media(max-width:767px) {
+      .wal .pair {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px
+      }
+
+      .wal .pair .ph {
+        border-radius: 16px
+      }
+    }
+
+    /* Phones: one item per row everywhere (gallery, Facebook photos, hero buttons). */
+    @media(max-width:767px) {
+      .sheet .cat-grid,
+      .cols {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px
+      }
+
+      .cols span {
+        font-size: 14px
+      }
+
+      .hero {
+        --band: 404px;
+        height: 100svh;
+        min-height: 730px;
+        max-height: 960px;
+        --hh: clamp(730px, 100svh, 960px)
+      }
+
+      .hero::after {
+        height: var(--band)
+      }
+
+      .hero::before {
+        bottom: var(--band)
+      }
+
+      .hero .scene .trees {
+        bottom: calc(var(--band) - 40px)
+      }
+
+      .hero .fig {
+        bottom: calc(var(--band) - 30px) !important
+      }
+
+      .hero .s0 .fig {
+        width: min(95vw, calc((var(--hh) - 495px) * 1.46))
+      }
+
+      .hero .s1 .fig,
+      .hero .s2 .fig,
+      .hero .s3 .fig {
+        width: min(95vw, calc((var(--hh) - 495px) * 1.19))
+      }
+
+      .hero .chips {
+        grid-template-columns: minmax(0, 1fr);
+        bottom: 204px;
+        gap: 7px;
+        max-width: 420px
+      }
+
+      .hero .chips button {
+        min-height: 44px;
+        padding: 4px 12px 4px 4px;
+        gap: 12px
+      }
+
+      .hero .chips button:hover,
+      .hero .chips [aria-pressed=true] {
+        translate: none
+      }
+
+      .hero .chips [aria-pressed=true] {
+        box-shadow: inset 0 0 0 2px var(--teal), var(--sh)
+      }
+
+      .hero .chips b,
+      .hero .chips span b {
+        font-size: 14.5px
+      }
+    }
+
+    @media(max-width:767px) {
+      .hero h1 {
+        font-size: clamp(19px, 6.1vw, 29px)
+      }
+    }
+
+    @media(max-width:350px) {
+      .foot h2 {
+        font-size: 14px;
+        white-space: nowrap
+      }
+
+      article h2, article h3 {
+        font-size: 19px
+      }
+    }
+
+    /* Phones: footer menus and buttons, one per row. */
+    @media(max-width:767px) {
+      .foot {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .foot .links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 48px;
+        padding: 8px 0;
+        font-size: 16px;
+        border-bottom: 1px solid #ffffff1a
+      }
+
+      .foot .links a:hover {
+        translate: none
+      }
+
+      .foot .links h2 {
+        margin-bottom: 6px
+      }
+
+      .foot .go {
+        flex-direction: column;
+        max-width: 420px;
+        margin-inline: auto
+      }
+
+      .foot .go .btn {
+        width: 100%
+      }
+
+      .foot .links:last-of-type a:last-child {
+        border-bottom: 0
+      }
+
+      footer .legal {
+        margin-top: 0
+      }
+    }
   </style>
 </head>
 
@@ -2664,14 +2927,14 @@
           alt="Cat Eye Manitoba Fishing"></a>
       <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
       <nav id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a
-          href="redrivercatfishing.html">Red River Catfishing</a><a href="fallwalleye.html">Fall Walleyes</a><a
-          href="icewalleye.html">Ice Walleyes</a><a href="packages.html">Packages</a><a
-          href="business.html">Business</a>
+          href="https://cateyefishing.com/redrivercatfishing.html">Red River Catfishing</a><a href="https://cateyefishing.com/fallwalleye.html">Fall Walleyes</a><a
+          href="https://cateyefishing.com/icewalleye.html">Ice Walleyes</a><a href="https://cateyefishing.com/packages.html">Packages</a><a
+          href="https://cateyefishing.com/business.html">Business</a>
         <details>
           <summary>Info</summary>
-          <div><a href="articles.html">Articles</a><a href="otherspecies.html">Other Species</a><a
-              href="generalinfo.html">General Info</a></div>
-        </details><a href="contact.html">Contacts</a>
+          <div><a href="https://cateyefishing.com/articles.html">Articles</a><a href="https://cateyefishing.com/otherspecies.html">Other Species</a><a
+              href="https://cateyefishing.com/generalinfo.html">General Info</a></div>
+        </details><a href="https://cateyefishing.com/contact.html">Contacts</a>
       </nav>
       <a class="phone" href="tel:1-888-228-3933">1-888-228-3933</a>
     </div>
@@ -2708,40 +2971,40 @@
             Giants</span></button></div>
       <div class="base">
         <h1>Red River / Lake Winnipeg: <span>Guided Fishing</span></h1>
-        <div class="acts"><a class="btn red" href="#book-trip">Book Your Trip <span class="cta-arrow" aria-hidden="true">→</span></a><a class="btn white" href="packages.html">Fishing Packages</a></div>
+        <div class="acts"><a class="btn red" href="#book-trip">Book Your Trip <span class="cta-arrow" aria-hidden="true">→</span></a><a class="btn white" href="https://cateyefishing.com/packages.html">Fishing Packages</a></div>
       </div>
     </section>
     <section class="trips">      <div class="in">
         <div class="trips-intro">
           <div>
             <h2>Find your next fishing adventure</h2>
-            <p>Over 30 years on the Red River. Personalized guided fishing trips with Cat Eye Outfitter.</p>
+            <p>Over 30 years on the Red River. Personalized guided fishing trips with Cat Eye&nbsp;Outfitter.</p>
           </div>
           <a class="btn red" href="#book-trip">Plan Your Trip <span class="cta-arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="cards">
-          <a href="fallwalleye.html"><img src="images/home/open12.jpg" width="1200" height="900"
+          <a href="https://cateyefishing.com/fallwalleye.html"><img src="images/home/open12.jpg" width="1200" height="900"
               alt="Angler holding a large greenback walleye in a boat" loading="lazy">
             <div>
               <h2>Red River Walleye Fishing</h2>
               <p>Each fall walleye migrate down from the sprawling waters of the 12th biggest freshwater lake in the
-                world to inhabit the Red River and Winnipeg River.</p>
+                world to inhabit the Red River and Winnipeg&nbsp;River.</p>
             </div><span class="more">Read More</span>
           </a>
-          <a href="redrivercatfishing.html"><img src="images/home/cfish15a.jpg" width="958" height="718"
+          <a href="https://cateyefishing.com/redrivercatfishing.html"><img src="images/home/cfish15a.jpg" width="958" height="718"
               alt="Two Red River anglers holding channel catfish" loading="lazy">
             <div>
               <h2>Red River Catfishing</h2>
               <p>The Cat Eye Fishing Outfitter Difference: Cat Eye Fishing knows the Red River and it's channel catfish.
-                He has spent countless hours on the Red River for over 30 years.</p>
+                He has spent countless hours on the Red River for over 30&nbsp;years.</p>
             </div><span class="more">Read More</span>
           </a>
-          <a href="packages.html"><img src="images/home/catfish44.jpg" width="958" height="718"
+          <a href="https://cateyefishing.com/packages.html"><img src="images/home/catfish44.jpg" width="958" height="718"
               alt="Fishing guest holding a trophy channel catfish" loading="lazy">
             <div>
               <h2>Fishing Packages</h2>
               <p>Our specialty is catching world class trophy channel catfish on the historic Red River.The Red River
-                has arguably the best channel catfish fishing in North America.</p>
+                has arguably the best channel catfish fishing in North&nbsp;America.</p>
             </div><span class="more">Read More</span>
           </a>
         </div>
@@ -2754,7 +3017,7 @@
       <div class="lead-text">
         <p class="say" aria-hidden="true"><i>The</i> <i>Red</i> <i>River</i> <i>of</i> <i>the</i> <i>north</i> <i>between</i>
           <i>Lockport</i> <i>and</i> <i>Selkirk,</i> <i>Manitoba</i> <i>offers</i> <i>the</i> <i>greatest</i>
-          <i>catfishing</i> <i>on</i> <i>the</i> <i>planet.</i></p>
+          <i>catfishing</i> <i>on</i> <i>the</i>&nbsp;<i>planet.</i></p>
         <svg class="reach" viewBox="0 0 560 62" aria-hidden="true">
           <path d="M14 14H546" />
           <path class="flow" pathLength="1" d="M14 14H546" />
@@ -2771,23 +3034,23 @@
     <section class="sheet" aria-labelledby="catfishing-title">
       <div class="in cat-shell two">
         <div class="bk">
-          <h2 id="catfishing-title">Red River<br> Catfishing</h2>
-          <p class="first">The Red River of the north between Lockport and Selkirk, Manitoba offers the greatest catfishing on the planet.</p>
-          <p class="book">Call now to book a catfishing trip of a lifetime; Toll Free <a
+          <h2 id="catfishing-title">Red River Catfishing</h2>
+          <p class="first">The Red River of the north between Lockport and Selkirk, Manitoba offers the greatest catfishing on the&nbsp;planet.</p>
+          <p class="book">Call now to book a catfishing trip of a lifetime; Toll&nbsp;Free <a
               href="tel:1-888-228-3933">1-888-228-3933</a></p>
-          <p>e-mail us at <a href="mailto:cateye_outfitter@yahoo.ca">cateye_outfitter@yahoo.ca</a></p><a class="btn"
-            href="redrivercatfishing.html" aria-label="See more about Red River catfishing">See More</a>
+          <p>e-mail us&nbsp;at <a href="mailto:cateye_outfitter@yahoo.ca">cateye_outfitter@yahoo.ca</a></p><a class="btn"
+            href="https://cateyefishing.com/redrivercatfishing.html" aria-label="See more about Red River catfishing">See More</a>
         </div>
         <div class="cat-story">
-          <p>A day on the water with expert Red River catfish guide Dan Kiazyk of Cat Eye Outfitter will be a trip to remember!</p>
+          <p>A day on the water with expert Red River catfish guide Dan Kiazyk of Cat Eye Outfitter will be a trip to&nbsp;remember!</p>
           <p>When you hire us you won't be hiring a sub-contractor - you hire us! Be aware that when you hire with other
             services you may not get the guide you thought you were hiring but someone else who is hired itinerantly.
             Because we are a smaller operation we can tailor a trip that fits your needs. Our service works to make a
-            personal connection with you the visiting angler</p>
+            personal connection with you the visiting&nbsp;angler</p>
           <p>At this catfish mecca the cats are both powerful and plentiful averaging 20 lbs. Whether you need a
             Lockport catfish guide or a Selkirk catfishing guide Dan knows the Red River like the back of his hand. His
             goal for his guests is a fun trip full of big catfish, good laughs and great company. One battle with the
-            Red River's apex predator catfish will leave you wanting more...if your arms can handle it that is.</p>
+            Red River's apex predator catfish will leave you wanting more...if your arms can handle it that&nbsp;is.</p>
         </div>
       </div>
       <div class="in cat-shell cat-grid" data-g="Red River catfishing" id="cat-gallery" role="group" aria-label="Catfishing photos"><button
@@ -2812,25 +3075,32 @@
             alt="Angler holding a trophy channel catfish" loading="lazy"></button></div>
     </section>
     <section class="wal">      <div class="in">
-        <div class="head">
-          <h2>Four Season Walleye guide</h2>
-          <div>
-            <p>The Red River of the North and Lake Winnipeg will be excellent destinations for walleye fishing in
-              2026–27. A fully guided day on the water with Clam, Vexilar, Northland and Rapala Pro, Dan Kiazyk of Cat
-              Eye Outfitter will be a walleye trip to remember! Book early for those periods when you can expect the
-              best "greenback walleye bite". Call toll free <a href="tel:1-888-228-3933">1-888-228-3933</a> to make sure
-              you get those dates when you'll increase your chances for a true Fall giant walleye!</p><a class="btn"
-              href="fallwalleye.html" aria-label="See more about walleye fishing">See More</a>
-          </div>
-        </div>
         <div class="stack">
-          <article class="k0">
-            <div class="pair" data-g="Fall greenback walleye"><button class="ph" data-full="images/home/fall1.jpg"
+          <article class="k3">
+            <div class="pair" data-g="Four season walleye"><button class="ph" data-full="images/home/fall1.jpg"
                 aria-label="Enlarge photo: Smiling angler with a fall greenback walleye"><img
                   src="images/home/fall1.jpg" alt="Smiling angler with a fall greenback walleye"
                   loading="lazy"></button><button class="ph" data-full="images/home/winter1.jpg"
                 aria-label="Enlarge photo: Angler in a Vexilar cap holding a large walleye"><img
                   src="images/home/winter1.jpg" alt="Angler in a Vexilar cap holding a large walleye"
+                  loading="lazy"></button></div>
+            <div>
+              <h2>Four Season Walleye guide</h2>
+              <p>The Red River of the North and Lake Winnipeg will be excellent destinations for walleye fishing in
+              2026–27. A fully guided day on the water with Clam, Vexilar, Northland and Rapala Pro, Dan Kiazyk of Cat
+              Eye Outfitter will be a walleye trip to remember! Book early for those periods when you can expect the
+              best "greenback walleye bite". Call toll free <a href="tel:1-888-228-3933">1-888-228-3933</a> to make sure
+              you get those dates when you'll increase your chances for a true Fall giant&nbsp;walleye!</p><a class="btn"
+              href="https://cateyefishing.com/fallwalleye.html" aria-label="See more about walleye fishing">See More</a>
+            </div>
+          </article>
+          <article class="k0">
+            <div class="pair" data-g="Fall greenback walleye"><button class="ph" data-full="images/home/walleye44.jpg"
+                aria-label="Enlarge photo: Angler in a yellow toque with a walleye"><img
+                  src="images/home/walleye44.jpg" alt="Angler in a yellow toque with a walleye"
+                  loading="lazy"></button><button class="ph" data-full="images/home/walleye45.jpg"
+                aria-label="Enlarge photo: Angler holding a greenback walleye"><img
+                  src="images/home/walleye45.jpg" alt="Angler holding a greenback walleye"
                   loading="lazy"></button></div>
             <div>
               <h3>Fall Greenback Walleye Guided Fishing</h3>
@@ -2840,24 +3110,18 @@
                 Greenbacks, as locals call them, start to make their annual Fall migration from the limestone rich
                 waters of the North basin down to the South basin of Lake Winnipeg and into the Red River and Winnipeg
                 River systems. Call early, toll free <a href="tel:1-888-228-3933">1-888-228-3933</a> or <a
-                  href="fallwalleye.html">click here for more info</a></p><a class="btn" href="fallwalleye.html"
+                  href="https://cateyefishing.com/fallwalleye.html">click here for more&nbsp;info</a></p><a class="btn" href="https://cateyefishing.com/fallwalleye.html"
                 aria-label="See more about fall walleye">See More</a>
             </div>
           </article>
           <article class="k1">
-            <div class="pair four" data-g="Lake Winnipeg ice fishing"><button class="ph"
-                data-full="images/home/walleye47.jpg"
+            <div class="pair" data-g="Lake Winnipeg ice fishing"><button class="ph" data-full="images/home/walleye47.jpg"
                 aria-label="Enlarge photo: Angler on the ice of Lake Winnipeg with a giant walleye"><img
                   src="images/home/walleye47.jpg" alt="Angler on the ice of Lake Winnipeg with a giant walleye"
                   loading="lazy"></button><button class="ph" data-full="images/home/walleye49.jpg"
                 aria-label="Enlarge photo: Ice fisherman holding a walleye beside a truck"><img
                   src="images/home/walleye49.jpg" alt="Ice fisherman holding a walleye beside a truck"
-                  loading="lazy"></button><button class="ph" data-full="images/home/walleye44.jpg"
-                aria-label="Enlarge photo: Angler in a yellow toque with a walleye"><img src="images/home/walleye44.jpg"
-                  alt="Angler in a yellow toque with a walleye" loading="lazy"></button><button class="ph"
-                data-full="images/home/walleye45.jpg" aria-label="Enlarge photo: Angler holding a greenback walleye"><img
-                  src="images/home/walleye45.jpg" alt="Angler holding a greenback walleye" loading="lazy"></button>
-            </div>
+                  loading="lazy"></button></div>
             <div>
               <h3>Guided Lake Winnipeg (Winter) Walleye Ice Fishing</h3>
               <p>About the third week in December, you can begin to ice fish on Lake Winnipeg. It’s never too early to
@@ -2868,7 +3132,7 @@
                 latest electronics and means of conveyance to make your day even more successful. March is primetime,
                 but early ice season (December/January) can present the angler with as much action, on many days. Call
                 early toll free for both of these time periods <a href="tel:1-888-228-3933">1-888-228-3933</a> or <a
-                  href="icewalleye.html">click here for more info</a></p><a class="btn" href="icewalleye.html"
+                  href="https://cateyefishing.com/icewalleye.html">click here for more&nbsp;info</a></p><a class="btn" href="https://cateyefishing.com/icewalleye.html"
                 aria-label="See more about ice walleye">See More</a>
             </div>
           </article>
@@ -2888,8 +3152,7 @@
                 walleyes you’ve seen in photos from the region. Both seasons present excellent opportunities to angle
                 for Walleye on the big lake or Big Windy as locals call it. Call Dan to discuss your options. We fish
                 the whole South basin and its tributaries. Call toll free <a
-                  href="tel:1-888-228-3933">1-888-228-3933</a> or <a href="fallwalleye.html">click here for more
-                  info</a></p><a class="btn" href="fallwalleye.html"
+                  href="tel:1-888-228-3933">1-888-228-3933</a> or <a href="https://cateyefishing.com/fallwalleye.html">click here for more&nbsp;info</a></p><a class="btn" href="https://cateyefishing.com/fallwalleye.html"
                 aria-label="See more about spring and fall trips">See More</a>
             </div>
           </article>
@@ -2904,7 +3167,12 @@
             </svg>Follow on Facebook</a>
         </div>
         <div class="fbw">
-          <aside class="feed"><iframe title="Cat Eye Outfitter on Facebook" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FCatEyeOutfitter&amp;tabs=timeline&amp;width=340&amp;height=640&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false" allow="encrypted-media"></iframe></aside>
+          <a class="fb-card" href="https://www.facebook.com/CatEyeOutfitter/" target="_blank" rel="noopener">
+            <img src="images/logo.png" width="145" height="53" alt="">
+            <span class="fb-about"><b>Cat Eye Outfitter</b>Catfish and walleye fishing guide service for the Red River, Winnipeg River and Lake Winnipeg.</span>
+            <span class="fb-go">See Latest Posts <span class="cta-arrow" aria-hidden="true">→</span></span>
+          </a>
+          <aside class="feed" aria-label="Facebook feed"></aside>
           <div class="cols" id="cols" role="group" aria-label="Recent Facebook fishing photos">
           <a href="https://www.facebook.com/photo.php?fbid=1574695728008397" target="_blank" rel="noopener"><img src="images/facebook/fb-01.jpg" alt="Cat Eye Outfitter guest catch, October 26" loading="lazy"><span>October 26</span></a>
           <a href="https://www.facebook.com/photo.php?fbid=1574695748008395" target="_blank" rel="noopener"><img src="images/facebook/fb-02.jpg" alt="Cat Eye Outfitter guest catch, October 26" loading="lazy"><span>October 26</span></a>
@@ -2912,8 +3180,8 @@
           <a href="https://www.facebook.com/photo.php?fbid=1574695721341731" target="_blank" rel="noopener"><img src="images/facebook/fb-04.jpg" alt="Cat Eye Outfitter guest catch, October 26" loading="lazy"><span>October 26</span></a>
           <a href="https://www.facebook.com/photo.php?fbid=1574695751341728" target="_blank" rel="noopener"><img src="images/facebook/fb-05.jpg" alt="Cat Eye Outfitter guest catch, October 26" loading="lazy"><span>October 26</span></a>
           <a href="https://www.facebook.com/photo.php?fbid=1572675178210452" target="_blank" rel="noopener"><img src="images/facebook/fb-06.jpg" alt="Cat Eye Outfitter guest catch, October 24" loading="lazy"><span>October 24</span></a>
-          <a href="https://www.facebook.com/photo.php?fbid=1569793435165293" target="_blank" rel="noopener"><img src="images/facebook/fb-07.jpg" alt="Cat Eye Outfitter guest catch, October 21, Lake Winnipeg" loading="lazy"><span>October 21, Lake Winnipeg</span></a>
-          <a href="https://www.facebook.com/photo.php?fbid=1569793441831959" target="_blank" rel="noopener"><img src="images/facebook/fb-08.jpg" alt="Cat Eye Outfitter guest catch, October 21, Lake Winnipeg" loading="lazy"><span>October 21, Lake Winnipeg</span></a>
+          <a href="https://www.facebook.com/photo.php?fbid=1569793435165293" target="_blank" rel="noopener"><img src="images/facebook/fb-07.jpg" alt="Cat Eye Outfitter guest catch, October 21, Lake Winnipeg" loading="lazy"><span>October 21, Lake&nbsp;Winnipeg</span></a>
+          <a href="https://www.facebook.com/photo.php?fbid=1569793441831959" target="_blank" rel="noopener"><img src="images/facebook/fb-08.jpg" alt="Cat Eye Outfitter guest catch, October 21, Lake Winnipeg" loading="lazy"><span>October 21, Lake&nbsp;Winnipeg</span></a>
           </div>
         </div>
       </div>
@@ -2923,14 +3191,14 @@
           <h2 id="reviews-heading">Guest Reviews</h2>
         </div>
         <div class="rev">
-          <a class="review-card google-review" href="https://www.google.com/search?q=Cat+Eye+Outfitter" target="_blank" rel="noopener">
+          <a class="review-card google-review" href="https://www.google.com/search?sxsrf=ALeKk00BKZdJfHtgDBd15d-hnDquv71ChQ:1596802133293&amp;q=Cat+Eye+Outfitter&amp;stick=H4sIAAAAAAAAAONgecT4gZFb4OWPe8JSzxgnrTl5jfE-IxdXcEZ-uWteSWZJpZAfFxuUpcQlIMWjn65vWGhmlp5rUmChwSDFx4UiIqWgxMVbe-idrKhgnvsxLSHOiwl7ncS_vAoSVJ_-R96rsaJMSJ2LMyg1J7EkNSUkX0iKi0eKQz9X38Ck2LwSaBwXF5ynFGHks-vStHNsboIMQHDrS5iDlKaWEBe7Z7FPfnJijuCW2q1Z349tsNMS5uIISazIz8vPrQQrZWD4YK_ExwmkG-xV3tnbgkS0GJr2rTjExsLBKMDAs4hV0DmxRMG1MlXBv7QkLbOkJLUIAMkG97YKAQAA&amp;sa=X&amp;ved=2ahUKEwievrm_h4nrAhWYgXIEHZfjAHMQ6RMwC3oECAwQBA&amp;biw=834&amp;bih=1150&amp;dpr=2" target="_blank" rel="noopener">
             <div class="review-platform">
               <img src="images/home/gogole.png" width="200" height="90" alt="Google Reviews, 5 stars" loading="lazy">
             </div>
             <h3>Check out our Google Reviews</h3>
             <span class="review-action">Read Google Reviews <span class="review-arrow" aria-hidden="true">↗</span></span>
           </a>
-          <a class="review-card trip-review" href="https://www.tripadvisor.ca/Attraction_Review-g984011-d10540931-Reviews-Cat_Eye_Manitoba_Fishing-Selkirk_Manitoba.html"
+          <a class="review-card trip-review" href="https://www.tripadvisor.in/Attraction_Review-g984011-d10540931-Reviews-Cat_Eye_Manitoba_Fishing-Selkirk_Manitoba.html"
             target="_blank" rel="noopener">
             <div class="review-platform">
               <span class="trip-name">Tripadvisor</span>
@@ -2943,7 +3211,7 @@
         <section class="booking-band" id="book-trip" aria-labelledby="booking-title">
           <div>
             <h2 id="booking-title">Book a fishing trip of a lifetime</h2>
-            <p>Plan your guided Red River or Lake Winnipeg adventure with Cat Eye Outfitter.</p>
+            <p>Plan your guided Red River or Lake Winnipeg adventure with Cat Eye&nbsp;Outfitter.</p>
           </div>
           <div class="booking-actions">
             <a class="btn red" href="tel:1-888-228-3933">Call 1-888-228-3933 <span class="cta-arrow" aria-hidden="true">→</span></a>
@@ -2958,16 +3226,16 @@
       <div class="brand">
         <a class="logo" href="index.html"><img src="images/logo.png" width="164" height="60"
             alt="Cat Eye Manitoba Fishing"></a>
-        <p class="about">Over 30 years on the Red River. Personalized guided fishing trips with Cat Eye Outfitter.</p>
+        <p class="about">Over 30 years on the Red River. Personalized guided fishing trips with Cat Eye&nbsp;Outfitter.</p>
       </div>
       <div class="links">
-        <h2>Quick links</h2><a href="index.html">Home</a><a href="redrivercatfishing.html">Red River Catfishing</a><a
-          href="fallwalleye.html">Fall Walleyes</a><a href="icewalleye.html">Ice Walleyes</a><a
-          href="contact.html">Contact</a>
+        <h2>Quick links</h2><a href="index.html">Home</a><a href="https://cateyefishing.com/redrivercatfishing.html">Red River Catfishing</a><a
+          href="https://cateyefishing.com/fallwalleye.html">Fall Walleyes</a><a href="https://cateyefishing.com/icewalleye.html">Ice Walleyes</a><a
+          href="https://cateyefishing.com/contact.html">Contact</a>
       </div>
       <div class="links">
-        <h2>Important links</h2><a href="packages.html">Packages</a><a href="articles.html">Articles</a><a
-          href="otherspecies.html">Other Species</a>
+        <h2>Important links</h2><a href="https://cateyefishing.com/packages.html">Packages</a><a href="https://cateyefishing.com/articles.html">Articles</a><a
+          href="https://cateyefishing.com/otherspecies.html">Other Species</a>
       </div>
       <div class="reach-us">
         <h2>Contact us</h2>
@@ -2978,8 +3246,8 @@
               <path fill="currentColor" d="M24 12a12 12 0 1 0-13.900 11.900v-8.400H7.100V12h3V9.400c0-3 1.800-4.700 4.500-4.700 1.300 0 2.700.2 2.700.2v3h-1.500c-1.500 0-2 .9-2 1.900V12h3.400l-.5 3.500h-2.900v8.400A12 12 0 0 0 24 12z"></path>
             </svg>Facebook</a></div>
       </div>
-      <p class="legal">© 2026 CAT EYE OUTFITTER. All Rights Reserved. <span><a href="sitemap.html">Sitemap</a><a
-            href="contact.html">Contacts</a></span></p>
+      <p class="legal">© 2026 CAT EYE OUTFITTER. All Rights&nbsp;Reserved. <span><a href="https://cateyefishing.com/sitemap.html">Sitemap</a><a
+            href="https://cateyefishing.com/contact.html">Contacts</a></span></p>
     </div>
   </footer>
   <a class="callbar" href="tel:1-888-228-3933">Call toll free 1-888-228-3933</a>
@@ -2992,25 +3260,16 @@
       const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
       const nav = $('#nav'), menu = $('#menu'); menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
       document.addEventListener('click', e => { const d = $('nav details'); if (!d.contains(e.target)) d.open = false });
-      /* Keep the embedded Facebook feed fitted to narrow mobile screens. */
-      const feed = $('.feed'), feedFrame = feed && feed.querySelector('iframe');
-      if (feedFrame && 'ResizeObserver' in window) {
-        let lastWidth = 340, resizeTimer;
-        const fitFeed = () => {
-          const width = Math.max(180, Math.min(340, Math.floor(feed.clientWidth)));
-          if (Math.abs(width - lastWidth) < 4) return;
-          lastWidth = width;
-          const url = new URL(feedFrame.src);
-          url.searchParams.set('width', String(width));
-          feedFrame.src = url.href;
-        };
-        const feedObserver = new ResizeObserver(() => {
-          clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(fitFeed, 180);
-        });
-        feedObserver.observe(feed);
-        fitFeed();
-      }
+      /* Live Facebook feed on wide screens only; tablets and phones get the card, which always displays correctly. */
+      const feed = $('.feed'), wide = matchMedia('(min-width:1101px)');
+      const loadFeed = () => {
+        if (!wide.matches || feed.firstChild) return;
+        const f = document.createElement('iframe'), w = Math.max(180, Math.min(340, Math.floor(feed.clientWidth))), h = Math.max(300, Math.floor(feed.clientHeight));
+        f.title = 'Cat Eye Outfitter on Facebook'; f.loading = 'lazy'; f.allow = 'encrypted-media';
+        f.src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent('https://www.facebook.com/CatEyeOutfitter') + `&tabs=timeline&width=${w}&height=${h}&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false`;
+        feed.append(f)
+      };
+      addEventListener('load', loadFeed); wide.addEventListener('change', loadFeed);
       /* hero scenes */
       const hero = $('#hero'), sc = $$('.scene'), chips = $$('#chips button'), cv = $('#spray'), cx = cv.getContext('2d'); let cur = 0, busy = false, next = null, timer = null, drops = [];
       const splash = (x, y, R) => {
@@ -3139,7 +3398,7 @@
       if (!calm) { let q = false; const r = () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; paint() }) } }; addEventListener('scroll', r, { passive: true }); addEventListener('resize', r); paint() }
       /* Gentle, one-time entrances. Content stays visible without JavaScript. */
       if (!calm && 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
-        const items = $$('.trips-intro, .cards > a, .lead-title, .lead-photo, .lead-text, .sheet .bk, .sheet .cat-story, .cat-grid .ph, .wal .head, .wal article > div, .fb-heading, .feed, .cols a, .review-heading, .review-card, .booking-band');
+        const items = $$('.trips-intro, .cards > a, .lead-title, .lead-photo, .lead-text, .sheet .bk, .sheet .cat-story, .cat-grid .ph, .wal article > div, .fb-heading, .fb-card, .cols a, .review-heading, .review-card, .booking-band');
         const order = new Map(items.map((el, i) => [el, i % 3]));
         const reveal = new IntersectionObserver(entries => {
           entries.forEach(entry => {
@@ -3160,6 +3419,8 @@
         items.forEach(el => reveal.observe(el));
       }
       /* clickable photo galleries and lightbox */
+      /* photos close to the frame's shape fill it, so no thin bars show; very different shapes stay whole */
+      $$('.pair img').forEach(m => { const fit = () => m.classList.toggle('fill', Math.abs(m.naturalWidth / m.naturalHeight / (4 / 3) - 1) < .14); m.complete && m.naturalWidth ? fit() : m.addEventListener('load', fit) });
       const box = $('#box'), big = box.querySelector('img'), cap = box.querySelector('p'); let set = [], at = 0;
       const open = n => { at = (n + set.length) % set.length; big.src = set[at].dataset.full; big.alt = set[at].querySelector('img').alt; cap.textContent = set[at].closest('[data-g]').dataset.g + ' (' + (at + 1) + ' of ' + set.length + ')' };
       $$('.ph').forEach(b => b.onclick = () => { set = [...b.closest('[data-g]').querySelectorAll('.ph')]; open(set.indexOf(b)); box.showModal() });
