@@ -1081,12 +1081,28 @@
       transition: transform .2s, box-shadow .2s
     }
 
-    .cols img {
+    .cols {
+      align-content: start;
+    }
+
+    .cols .fb-photo {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      object-fit: contain;
+      flex: 0 0 auto;
+      overflow: hidden;
+      background: #093f59;
+    }
+
+    .cols .fb-photo img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
       object-position: center;
-      background: #093f59
     }
 
     .cols a:hover {
@@ -3127,6 +3143,659 @@
         max-height: calc(100dvh - 85px)
       }
     }
+
+    /* Keep the full cutout visible between the sticky header and the waterline.
+       The image box follows the hero height rather than assuming a fixed aspect ratio. */
+    .hero {
+      --figure-top: 92px;
+      --figure-water: 24%;
+    }
+
+    .hero .scene .fig {
+      bottom: calc(var(--figure-water) - 3px) !important;
+      width: var(--w);
+      max-width: 95%;
+      height: calc(100% - var(--figure-water) - var(--figure-top));
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    @media (min-width: 901px) and (max-width: 1200px) {
+      .hero .scene .fig {
+        left: 36%;
+        max-width: 65%;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 900px) {
+      .hero {
+        --figure-water: 39.5%;
+      }
+      .hero .scene .fig {
+        width: 95%;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        --figure-top: 84px;
+        --figure-water: var(--band);
+      }
+      .hero .scene .fig {
+        width: 95%;
+      }
+    }
+
+    /* Photo arrangement: each supplied photograph has exactly one placement. */
+    .sheet .cat-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .sheet .cat-grid .ph:first-child {
+      grid-column: auto;
+      grid-row: auto;
+      aspect-ratio: 4 / 3;
+    }
+
+    .wal .pair.single-photo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wal .pair.single-photo .ph {
+      aspect-ratio: 4 / 3;
+    }
+
+    .more-catches {
+      margin-top: clamp(38px, 5vw, 72px);
+    }
+
+    .more-catches h2 {
+      margin-bottom: var(--section-gap);
+      text-align: center;
+    }
+
+    /* Justified photo gallery: natural image proportions, even row heights,
+       and a full-bleed photo in every frame. */
+    .catches-grid {
+      --gallery-gap: clamp(10px, 1.2vw, 18px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gallery-gap);
+    }
+
+    .catches-grid .catch-row {
+      display: grid;
+      grid-template-columns: var(--row-tracks);
+      align-items: start;
+      gap: var(--gallery-gap);
+    }
+
+    .catches-grid .catch-pair {
+      display: contents;
+    }
+
+    .catches-grid .ph {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: var(--photo-ratio);
+      background: #eaf6fa;
+      border-radius: clamp(10px, 1.2vw, 18px);
+      overflow: hidden;
+      box-shadow: 0 4px 14px #01093713;
+      transition: box-shadow .25s ease;
+    }
+
+    .catches-grid .ph img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .catches-grid .ph:hover,
+    .catches-grid .ph:focus-visible {
+      box-shadow: 0 8px 24px #01093738;
+    }
+
+    @media(max-width:1024px) {
+      .catches-grid .catch-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .catches-grid .catch-pair {
+        display: grid;
+        grid-template-columns: var(--pair-tracks);
+        align-items: start;
+        gap: var(--gallery-gap);
+      }
+    }
+
+    @media(max-width:767px) {
+      .catches-grid .catch-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .fbk .cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media(max-width: 1024px) {
+      .sheet .cat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media(max-width: 767px) {
+      .sheet .cat-grid,
+      .fbk .cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Red River catfishing: editorial content alongside a ratio-matched gallery. */
+    .sheet.cat-feature {
+      background: radial-gradient(ellipse at 93% 5%, #167a8d70 0%, transparent 45%),
+        linear-gradient(145deg, #0b415c 0%, #092c49 48%, #010937 100%);
+      padding: clamp(50px, 6vw, 86px) 0;
+    }
+
+    .sheet.cat-feature .cat-feature-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      gap: clamp(30px, 4.4vw, 68px);
+      align-items: center;
+    }
+
+    .sheet.cat-feature .cat-feature-copy {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(18px, 2vw, 28px);
+      min-width: 0;
+    }
+
+    .sheet.cat-feature h2 {
+      font-size: clamp(34px, 4.2vw, 62px);
+      font-weight: 800;
+      line-height: .99;
+      letter-spacing: -.035em;
+      margin-bottom: 17px;
+    }
+
+    .sheet.cat-feature h2 span {
+      display: block;
+    }
+
+    .sheet.cat-feature h2 span:last-child {
+      color: #a7e6f4;
+    }
+
+    .sheet.cat-feature .first {
+      font-size: clamp(17px, 1.4vw, 20px);
+      line-height: 1.5;
+      margin: 0;
+      max-width: 49ch;
+    }
+
+    .sheet.cat-feature .cat-story {
+      padding: 0;
+    }
+
+    .sheet.cat-feature .cat-story p {
+      color: #dcebf5;
+      font-size: 15px;
+      line-height: 1.65;
+      margin: 0 0 14px;
+    }
+
+    .sheet.cat-feature .cat-story p:first-child {
+      font-size: 17px;
+      line-height: 1.55;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .sheet.cat-feature .cat-story p:last-child {
+      margin: 0;
+    }
+
+    .sheet.cat-feature .cat-booking {
+      padding: clamp(16px, 2vw, 24px);
+      border: 1px solid #bfe4f13b;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffffff12, #ffffff05);
+      overflow-wrap: anywhere;
+    }
+
+    .sheet.cat-feature .cat-booking .book {
+      margin: 0 0 5px;
+    }
+
+    .sheet.cat-feature .cat-booking .book a {
+      display: inline-block;
+      color: #fff;
+      font-size: clamp(17px, 1.4vw, 21px);
+      line-height: 1.4;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .sheet.cat-feature .cat-booking .book a:hover,
+    .sheet.cat-feature .cat-booking .book a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .sheet.cat-feature .cat-booking p:not(.book) {
+      margin: 0 0 18px;
+      font-size: 14px;
+    }
+
+    .sheet.cat-feature .cat-booking .btn {
+      gap: 12px;
+      min-height: 48px;
+    }
+
+    .sheet.cat-feature .cat-booking .btn::after {
+      content: "→";
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .sheet.cat-feature .cat-grid {
+      --cat-gap: clamp(10px, 1.2vw, 16px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--cat-gap);
+      width: 100%;
+      margin: 0;
+      min-width: 0;
+      align-content: center;
+    }
+
+    .sheet.cat-feature .cat-photo-row {
+      display: grid;
+      grid-template-columns: var(--cat-row-tracks);
+      gap: var(--cat-gap);
+      align-items: start;
+    }
+
+    .sheet.cat-feature .cat-grid .ph {
+      grid-column: auto;
+      grid-row: auto;
+      align-self: start;
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--cat-photo-ratio);
+      overflow: hidden;
+      border-radius: clamp(12px, 1.5vw, 22px);
+      box-shadow: 0 8px 26px #00000023;
+      background: #092944;
+    }
+
+    .sheet.cat-feature .cat-grid .ph img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media(max-width: 1024px) {
+      .sheet.cat-feature .cat-feature-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sheet.cat-feature .cat-feature-copy {
+        max-width: 760px;
+        margin-inline: auto;
+      }
+
+      .sheet.cat-feature h2,
+      .sheet.cat-feature .first {
+        max-width: none;
+      }
+
+      .sheet.cat-feature h2 span {
+        display: inline;
+      }
+
+      .sheet.cat-feature .cat-grid {
+        grid-template-columns: var(--cat-tablet-tracks);
+        align-items: start;
+      }
+
+      .sheet.cat-feature .cat-photo-row {
+        display: contents;
+      }
+    }
+
+    @media(max-width: 767px) {
+      .sheet.cat-feature {
+        padding: 42px 0;
+      }
+
+      .sheet.cat-feature .cat-feature-layout {
+        gap: 24px;
+      }
+
+      .sheet.cat-feature .cat-feature-copy,
+      .sheet.cat-feature .cat-story {
+        text-align: left;
+      }
+
+      .sheet.cat-feature .cat-story p {
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .sheet.cat-feature h2 span {
+        display: block;
+      }
+
+      .sheet.cat-feature .cat-booking .btn {
+        width: 100%;
+      }
+
+      .sheet.cat-feature .cat-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sheet.cat-feature .cat-photo-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Homepage color rhythm: glacial blues, river teal and deep navy.
+       Scoped below the hero so the slide-specific sky and water remain intact. */
+    .trips {
+      background: linear-gradient(180deg, #eff9fb 0%, #e4f1f5 100%);
+    }
+
+    .trips .cards a {
+      background: #ffffff;
+    }
+
+    .trips .cards a:hover {
+      background: #146d85;
+    }
+
+    .lead {
+      background: #ffffff;
+    }
+
+    .sheet.cat-feature {
+      background: radial-gradient(ellipse at 95% 0%, #43b4bd42 0%, transparent 55%),
+        linear-gradient(140deg, #10536b 0%, #0b3c55 48%, #102945 100%);
+    }
+
+    .sheet.cat-feature .cat-booking {
+      background: linear-gradient(135deg, #ffffff16, #ffffff08);
+      border-color: #bfe4f143;
+    }
+
+    .wal {
+      background: linear-gradient(180deg, #f1f8fa 0%, #f7fbfc 70%, #eef6f8 100%);
+    }
+
+    .wal .k3 {
+      background: #dceee8;
+    }
+
+    .wal .k0 {
+      background: #f7ead8;
+    }
+
+    .wal .k1 {
+      background: #e0eff8;
+    }
+
+    .wal .k2 {
+      background: #d5eaf1;
+    }
+
+    .fbk {
+      background: linear-gradient(145deg, #176f86 0%, #0d5c77 55%, #0b4663 100%);
+    }
+
+    .fbk .cols a,
+    .fbk .cols .fb-photo {
+      background: #0b3d54;
+    }
+
+    .revs {
+      background: #ffffff;
+    }
+
+    .revs .google-review {
+      background: #edf7fb;
+      border-color: #d9e9f1;
+    }
+
+    .revs .trip-review {
+      background: #f8f4ec;
+      border-color: #eee3d5;
+    }
+
+    .booking-band {
+      background: linear-gradient(115deg, #10364f 0%, #176b7e 100%);
+    }
+
+    footer {
+      background: linear-gradient(180deg, #010937 0%, #0b223b 100%);
+    }
+
+    /* Reference layout: two text columns and one large + six small photos. */
+    .sheet.cat-showcase {
+      background: linear-gradient(180deg, #0c4664 0%, #092a4a 47%, #010937 100%);
+      padding: clamp(44px, 5vw, 72px) 0 clamp(40px, 4vw, 60px);
+    }
+
+    .sheet.cat-showcase .two {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(30px, 4.2vw, 64px);
+    }
+
+    .sheet.cat-showcase h2 {
+      font-size: var(--font-h2);
+      line-height: 1.12;
+      margin: 0 0 20px;
+      color: #ffffff;
+    }
+
+    .sheet.cat-showcase .first {
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .sheet.cat-showcase .cat-story {
+      padding-top: 0;
+    }
+
+    .sheet.cat-showcase .cat-story p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .sheet.cat-showcase .cat-story p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sheet.cat-showcase .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(10px, 1.2vw, 16px);
+      align-items: stretch;
+      margin-top: clamp(30px, 3.3vw, 44px);
+    }
+
+    .sheet.cat-showcase .cat-grid .ph {
+      position: relative;
+      grid-column: auto;
+      grid-row: auto;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+      border-radius: clamp(12px, 1.4vw, 20px);
+      background: #092944;
+      overflow: hidden;
+    }
+
+    .sheet.cat-showcase .cat-grid .ph:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+      align-self: stretch;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    .sheet.cat-showcase .cat-grid .ph img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media(max-width: 1024px) {
+      .sheet.cat-showcase .two {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sheet.cat-showcase .cat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .sheet.cat-showcase .cat-grid .ph:first-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    @media(max-width: 767px) {
+      .sheet.cat-showcase .two {
+        gap: 22px;
+        text-align: left;
+      }
+
+      .sheet.cat-showcase .cat-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sheet.cat-showcase .cat-grid .ph:first-child {
+        grid-column: auto;
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    /* Walleye cards: natural photo ratios with aligned, fully filled frames. */
+    .wal .pair {
+      grid-template-columns: var(--guide-tracks, repeat(2, minmax(0, 1fr)));
+      align-items: start;
+    }
+
+    .wal .pair.single-photo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wal .pair .ph,
+    .wal .pair.single-photo .ph {
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: var(--guide-ratio, 4 / 3);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .wal .pair .ph img,
+    .wal .pair .ph img.fill {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media(max-width: 767px) {
+      .wal .pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* More fishing photos: oversized feature plus a natural-ratio photo mosaic. */
+    .catches-grid.mosaic-gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--gallery-gap);
+    }
+
+    .mosaic-gallery .mosaic-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gallery-gap);
+      min-width: 0;
+    }
+
+    .mosaic-gallery .mosaic-row {
+      display: grid;
+      grid-template-columns: var(--mosaic-row-tracks);
+      align-items: start;
+      gap: var(--gallery-gap);
+    }
+
+    .catches-grid.mosaic-gallery .ph {
+      border-radius: clamp(12px, 1.4vw, 20px);
+      aspect-ratio: var(--photo-ratio);
+    }
+
+    .catches-grid.mosaic-gallery .mosaic-feature {
+      box-shadow: 0 7px 24px #01093720;
+    }
+
+    @media(max-width: 767px) {
+      .catches-grid.mosaic-gallery,
+      .mosaic-gallery .mosaic-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Warm shoreline tones behind the featured fishing photo gallery. */
+    .wal .more-catches {
+      position: relative;
+      isolation: isolate;
+      padding-top: clamp(34px, 4vw, 58px);
+    }
+
+    .wal .more-catches::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: calc(-1 * var(--section-y));
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at 100% 0%, #b9e5e64d, transparent 60%),
+        linear-gradient(115deg, #f0e1c9 0%, #f8f3e9 48%, #d6ecec 100%);
+      pointer-events: none;
+    }
+
+    .wal .more-catches h2 {
+      color: #082b43;
+    }
   </style>
 </head>
 
@@ -3159,7 +3828,7 @@
           viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true">
           <path
             d="M0 200V120L0 120l7 -16h-3l3 -12h-2l3 -12l3 12h-2l3 12h-3l7 16L20 122l6 -26h-3l3 -20h-2l2 -20l2 20h-2l3 20h-3l6 26L37 123l8 -21h-3l4 -16h-2l4 -16l4 16h-2l4 16h-3l8 21L62 125l6 -12h-3l3 -9h-2l3 -9l3 9h-2l3 9h-3l6 12L80 126l5 -11h-3l3 -8h-2l2 -8l2 8h-2l3 8h-3l5 11L96 127l8 -24h-3l4 -18h-2l4 -18l4 18h-2l4 18h-3l8 24L121 128l8 -31h-3l4 -23h-2l3 -23l3 23h-2l4 23h-3l8 31L143 129l5 -16h-3l2 -12h-2l2 -12l2 12h-2l2 12h-3l5 16L158 129l10 -24h-3l4 -18h-2l4 -18l4 18h-2l4 18h-3l10 24L186 130l8 -16h-3l4 -12h-2l4 -12l4 12h-2l4 12h-3l8 16L210 130l6 -29h-3l3 -22h-2l3 -22l3 22h-2l3 22h-3l6 29L228 130l6 -15h-3l3 -11h-2l2 -11l2 11h-2l3 11h-3l6 15L245 130l7 -9h-3l3 -7h-2l3 -7l3 7h-2l3 7h-3l7 9L264 129l7 -25h-3l3 -19h-2l3 -19l3 19h-2l3 19h-3l7 25L285 128l7 -12h-3l3 -9h-2l3 -9l3 9h-2l3 9h-3l7 12L306 127l6 -13h-3l3 -10h-2l3 -10l3 10h-2l3 10h-3l6 13L324 126l8 -18h-3l4 -14h-2l3 -14l3 14h-2l4 14h-3l8 18L346 125l8 -8h-3l4 -6h-2l4 -6l4 6h-2l4 6h-3l8 8L370 123l8 -17h-3l4 -12h-2l3 -12l3 12h-2l4 12h-3l8 17L393 121l8 -14h-3l4 -10h-2l4 -10l4 10h-2l4 10h-3l8 14L418 119l7 -8h-3l3 -6h-2l3 -6l3 6h-2l3 6h-3l7 8L438 118l7 -12h-3l3 -9h-2l3 -9l3 9h-2l3 9h-3l7 12L458 116l7 -7h-3l3 -5h-2l3 -5l3 5h-2l3 5h-3l7 7L479 115l10 -10h-3l5 -8h-2l4 -8l4 8h-2l5 8h-3l10 10L508 113l5 -10h-3l2 -8h-2l2 -8l2 8h-2l2 8h-3l5 10L522 112l10 -17h-3l5 -13h-2l4 -13l4 13h-2l5 13h-3l10 17L552 111l8 -19h-3l4 -14h-2l3 -14l3 14h-2l4 14h-3l8 19L574 110l10 -10h-3l4 -8h-2l4 -8l4 8h-2l4 8h-3l10 10L602 110l9 -16h-3l4 -12h-2l4 -12l4 12h-2l4 12h-3l9 16L628 110l8 -17h-3l4 -13h-2l3 -13l3 13h-2l4 13h-3l8 17L650 110l9 -12h-3l4 -9h-2l4 -9l4 9h-2l4 9h-3l9 12L677 111l7 -16h-3l3 -12h-2l3 -12l3 12h-2l3 12h-3l7 16L697 112l7 -29h-3l3 -22h-2l3 -22l3 22h-2l3 22h-3l7 29L718 113l5 -12h-3l2 -9h-2l2 -9l2 9h-2l2 9h-3l5 12L733 114l5 -22h-3l2 -16h-2l2 -16l2 16h-2l2 16h-3l5 22L748 115l7 -23h-3l3 -18h-2l3 -18l3 18h-2l3 18h-3l7 23L769 116l10 -27h-3l5 -20h-2l4 -20l4 20h-2l5 20h-3l10 27L798 119l9 -28h-3l4 -21h-2l4 -21l4 21h-2l4 21h-3l9 28L825 121l8 -14h-3l4 -10h-2l3 -10l3 10h-2l4 10h-3l8 14L848 122l7 -11h-3l3 -9h-2l3 -9l3 9h-2l3 9h-3l7 11L867 124l9 -14h-3l4 -11h-2l4 -11l4 11h-2l4 11h-3l9 14L893 126l9 -15h-3l4 -11h-2l4 -11l4 11h-2l4 11h-3l9 15L920 127l6 -16h-3l3 -12h-2l3 -12l3 12h-2l3 12h-3l6 16L938 128l9 -23h-3l4 -17h-2l4 -17l4 17h-2l4 17h-3l9 23L964 129l10 -13h-3l5 -10h-2l4 -10l4 10h-2l5 10h-3l10 13L994 130l10 -10h-3l5 -8h-2l4 -8l4 8h-2l5 8h-3l10 10L1023 130l8 -8h-3l4 -6h-2l3 -6l3 6h-2l4 6h-3l8 8L1046 130l5 -17h-3l2 -13h-2l2 -13l2 13h-2l2 13h-3l5 17L1061 130l7 -10h-3l3 -7h-2l3 -7l3 7h-2l3 7h-3l7 10L1081 129l10 -15h-3l5 -11h-2l4 -11l4 11h-2l5 11h-3l10 15L1111 128l7 -7h-3l3 -5h-2l3 -5l3 5h-2l3 5h-3l7 7L1131 127l8 -8h-3l4 -6h-2l3 -6l3 6h-2l4 6h-3l8 8L1154 125l8 -13h-3l4 -9h-2l3 -9l3 9h-2l4 9h-3l8 13L1176 124l5 -7h-3l2 -5h-2l2 -5l2 5h-2l2 5h-3l5 7L1190 123l8 -17h-3l4 -13h-2l4 -13l4 13h-2l4 13h-3l8 17L1214 121l5 -11h-3l3 -9h-2l2 -9l2 9h-2l3 9h-3l5 11L1230 120l8 -7h-3l4 -6h-2l3 -6l3 6h-2l4 6h-3l8 7L1253 118l8 -13h-3l4 -10h-2l3 -10l3 10h-2l4 10h-3l8 13L1276 116l8 -11h-3l4 -8h-2l3 -8l3 8h-2l4 8h-3l8 11L1299 115l9 -22h-3l4 -16h-2l4 -16l4 16h-2l4 16h-3l9 22L1325 113l5 -15h-3l3 -12h-2l2 -12l2 12h-2l3 12h-3l5 15L1341 112l7 -20h-3l3 -15h-2l3 -15l3 15h-2l3 15h-3l7 20L1360 111l8 -13h-3l4 -10h-2l3 -10l3 10h-2l4 10h-3l8 13L1382 111l7 -19h-3l3 -15h-2l3 -15l3 15h-2l3 15h-3l7 19L1403 110l6 -19h-3l3 -14h-2l3 -14l3 14h-2l3 14h-3l6 19L1421 110l10 -10h-3l5 -8h-2l4 -8l4 8h-2l5 8h-3l10 10L1451 110l8 -11h-3l4 -8h-2l4 -8l4 8h-2l4 8h-3l8 11L1475 111l9 -14h-3l4 -11h-2l4 -11l4 11h-2l4 11h-3l9 14L1502 112l8 -29h-3l4 -22h-2l4 -22l4 22h-2l4 22h-3l8 29L1526 113l8 -16h-3l4 -12h-2l4 -12l4 12h-2l4 12h-3l8 16L1550 114l10 -11h-3l5 -9h-2l4 -9l4 9h-2l5 9h-3l10 11L1580 116l9 -13h-3l4 -10h-2l4 -10l4 10h-2l4 10h-3l9 13L1600 200Z" />
-        </svg><img class="fig" src="images/home/cut-catfish.webp"
+        </svg><img class="fig" src="images/home/cut-catfish.png"
           alt="Smiling angler holding a huge Red River channel catfish"></div>
       <div class="scene s1"><b class="word" aria-hidden="true">WALLEYE</b><svg class="trees" viewBox="0 0 1600 200"
           preserveAspectRatio="none" aria-hidden="true">
@@ -3186,7 +3855,7 @@
             Giants</span></button></div>
       <div class="base">
         <h1>Red River / Lake Winnipeg: <span>Guided Fishing</span></h1>
-        <div class="acts"><a class="btn red" href="#book-trip">Book Your Trip <span class="cta-arrow"
+        <div class="acts"><a class="btn red" href="https://cateyefishing.com/packages.html">Book Your Trip <span class="cta-arrow"
               aria-hidden="true">→</span></a><a class="btn white" href="https://cateyefishing.com/packages.html">Fishing
             Packages</a></div>
       </div>
@@ -3198,27 +3867,24 @@
             <h2>Find your next fishing adventure</h2>
             <p>Over 30 years on the Red River. Personalized guided fishing trips with Cat Eye&nbsp;Outfitter.</p>
           </div>
-          <a class="btn red" href="#book-trip">Plan Your Trip <span class="cta-arrow" aria-hidden="true">→</span></a>
+          <a class="btn red" href="https://cateyefishing.com/packages.html">Plan Your Trip <span class="cta-arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="cards">
-          <a href="https://cateyefishing.com/fallwalleye.html"><img src="images/home/open12.jpg" width="1200"
-              height="900" alt="Angler holding a large greenback walleye in a boat" loading="lazy">
+          <a href="https://cateyefishing.com/fallwalleye.html"><img src="images/home/1000100971.jpg" width="715" height="450" alt="Two anglers holding walleye beside a Cat Eye Outfitter vehicle" loading="lazy">
             <div>
               <h2>Red River Walleye Fishing</h2>
               <p>Each fall walleye migrate down from the sprawling waters of the 12th biggest freshwater lake in the
                 world to inhabit the Red River and Winnipeg&nbsp;River.</p>
             </div><span class="more">Read More</span>
           </a>
-          <a href="https://cateyefishing.com/redrivercatfishing.html"><img src="images/home/cfish15a.jpg" width="958"
-              height="718" alt="Two Red River anglers holding channel catfish" loading="lazy">
+          <a href="https://cateyefishing.com/redrivercatfishing.html"><img src="images/home/1000100989.jpg" width="715" height="580" alt="Two anglers holding a large catfish on a boat" loading="lazy">
             <div>
               <h2>Red River Catfishing</h2>
               <p>The Cat Eye Fishing Outfitter Difference: Cat Eye Fishing knows the Red River and it's channel catfish.
                 He has spent countless hours on the Red River for over 30&nbsp;years.</p>
             </div><span class="more">Read More</span>
           </a>
-          <a href="https://cateyefishing.com/packages.html"><img src="images/home/catfish44.jpg" width="958"
-              height="718" alt="Fishing guest holding a trophy channel catfish" loading="lazy">
+          <a href="https://cateyefishing.com/packages.html"><img src="images/home/1000100956.jpg" width="715" height="478" alt="Angler holding a large channel catfish on a boat" loading="lazy">
             <div>
               <h2>Fishing Packages</h2>
               <p>Our specialty is catching world class trophy channel catfish on the historic Red River.The Red River
@@ -3230,8 +3896,7 @@
     </section>
     <section class="lead" id="lead" aria-label="Red River catfishing">
       <h2 class="lead-title" aria-hidden="true"><span>Red River</span> <span>Catfishing</span></h2>
-      <figure class="lead-photo"><img src="images/home/catfish-lead.jpg"
-          alt="Angler holding a giant channel catfish on the Red River" loading="lazy"></figure>
+      <figure class="lead-photo"><img src="images/home/1000100982.jpg" width="715" height="507" alt="Woman holding a large catfish with another angler behind her" loading="lazy"></figure>
       <div class="lead-text">
         <p class="say" aria-hidden="true"><i>The</i> <i>Red</i> <i>River</i> <i>of</i> <i>the</i> <i>north</i>
           <i>between</i>
@@ -3255,10 +3920,10 @@
             <dd>30+ years</dd>
           </div>
         </dl>
-        <a class="btn red" href="#book-trip">Book Your Trip <span class="cta-arrow" aria-hidden="true">→</span></a>
+        <a class="btn red" href="https://cateyefishing.com/packages.html">Book Your Trip <span class="cta-arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
-    <section class="sheet" aria-labelledby="catfishing-title">
+    <section class="sheet cat-showcase" aria-labelledby="catfishing-title">
       <div class="in cat-shell two">
         <div class="bk">
           <h2 id="catfishing-title">Red River Catfishing</h2>
@@ -3283,38 +3948,25 @@
             Red River's apex predator catfish will leave you wanting more...if your arms can handle it that&nbsp;is.</p>
         </div>
       </div>
-      <div class="in cat-shell cat-grid" data-g="Red River catfishing" id="cat-gallery" role="group"
-        aria-label="Catfishing photos"><button class="ph" data-full="images/home/cfish16a.jpg"
-          aria-label="Enlarge photo: Angler in orange holding a large channel catfish"><img
-            src="images/home/cfish16a.jpg" alt="Angler in orange holding a large channel catfish"
-            loading="lazy"></button><button class="ph" data-full="images/home/cfish10.jpg"
-          aria-label="Enlarge photo: Smiling angler with a channel catfish near Lockport"><img
-            src="images/home/cfish10.jpg" alt="Smiling angler with a channel catfish near Lockport"
-            loading="lazy"></button><button class="ph" data-full="images/home/cfish11.jpg"
-          aria-label="Enlarge photo: Angler holding a catfish in front of the dam"><img src="images/home/cfish11.jpg"
-            alt="Angler holding a catfish in front of the dam" loading="lazy"></button><button class="ph"
-          data-full="images/home/cfish15a.jpg" aria-label="Enlarge photo: Two anglers each holding a catfish"><img
-            src="images/home/cfish15a.jpg" alt="Two anglers each holding a catfish" loading="lazy"></button><button
-          class="ph" data-full="images/home/catfish44.jpg"
-          aria-label="Enlarge photo: Angler in a red life vest with a catfish"><img src="images/home/catfish44.jpg"
-            alt="Angler in a red life vest with a catfish" loading="lazy"></button><button class="ph"
-          data-full="images/home/catfish45.jpg" aria-label="Enlarge photo: Angler with a catfish at dusk"><img
-            src="images/home/catfish45.jpg" alt="Angler with a catfish at dusk" loading="lazy"></button><button
-          class="ph" data-full="images/home/catfish65.jpg"
-          aria-label="Enlarge photo: Angler holding a trophy channel catfish"><img src="images/home/catfish65.jpg"
-            alt="Angler holding a trophy channel catfish" loading="lazy"></button></div>
+      <div class="in cat-shell cat-grid" data-g="Red River fishing photos" id="cat-gallery" role="group"
+        aria-label="Fishing photos">
+          <button class="ph" data-full="images/home/cfish16a.jpg" aria-label="Enlarge photo: Angler holding a long mottled burbot on a frozen lake"><img src="images/home/cfish16a.jpg" width="960" height="720" alt="Angler holding a long mottled burbot on a frozen lake" loading="lazy"></button>
+          <button class="ph" data-full="images/home/cfish10.jpg" aria-label="Enlarge photo: Angler holding a northern pike on a frozen lake"><img src="images/home/cfish10.jpg" width="960" height="720" alt="Angler holding a northern pike on a frozen lake" loading="lazy"></button>
+          <button class="ph" data-full="images/home/cfish11.jpg" aria-label="Enlarge photo: Angler holding a walleye inside a blue fishing shelter"><img src="images/home/cfish11.jpg" width="2048" height="1536" alt="Angler holding a walleye inside a blue fishing shelter" loading="lazy"></button>
+          <button class="ph" data-full="images/home/cfish15a.jpg" aria-label="Enlarge photo: Angler in an orange life jacket holding a large catfish"><img src="images/home/cfish15a.jpg" width="2048" height="1536" alt="Angler in an orange life jacket holding a large catfish" loading="lazy"></button>
+          <button class="ph" data-full="images/home/catfish44.jpg" aria-label="Enlarge photo: Angler displaying a walleye on a snowy lake"><img src="images/home/catfish44.jpg" width="2048" height="1322" alt="Angler displaying a walleye on a snowy lake" loading="lazy"></button>
+          <button class="ph" data-full="images/home/catfish45.jpg" aria-label="Enlarge photo: Angler holding a large catfish on a river at sunset"><img src="images/home/catfish45.jpg" width="2048" height="1536" alt="Angler holding a large catfish on a river at sunset" loading="lazy"></button>
+          <button class="ph" data-full="images/home/1000100978.jpg" aria-label="Enlarge photo: Angler in a navy jacket holding a catfish on a boat"><img src="images/home/1000100978.jpg" width="715" height="675" alt="Angler in a navy jacket holding a catfish on a boat" loading="lazy"></button>
+      </div>
     </section>
     <section class="wal">
       <div class="in">
         <div class="stack">
           <article class="k3">
-            <div class="pair" data-g="Four season walleye"><button class="ph" data-full="images/home/fall1.jpg"
-                aria-label="Enlarge photo: Smiling angler with a fall greenback walleye"><img
-                  src="images/home/fall1.jpg" alt="Smiling angler with a fall greenback walleye"
-                  loading="lazy"></button><button class="ph" data-full="images/home/winter1.jpg"
-                aria-label="Enlarge photo: Angler in a Vexilar cap holding a large walleye"><img
-                  src="images/home/winter1.jpg" alt="Angler in a Vexilar cap holding a large walleye"
-                  loading="lazy"></button></div>
+            <div class="pair" data-g="Four season walleye" style="--guide-tracks: minmax(0, 1.58536585fr) minmax(0, 0.66884939fr)">
+              <button class="ph" style="--guide-ratio: 715 / 451" data-full="images/home/1000100975.jpg" aria-label="Enlarge photo: Angler holding a large greenback walleye on the ice"><img src="images/home/1000100975.jpg" width="715" height="451" alt="Angler holding a large greenback walleye on the ice" loading="lazy"></button>
+              <button class="ph" style="--guide-ratio: 715 / 1069" data-full="images/home/1000100953.jpg" aria-label="Enlarge photo: Angler holding a walleye upright in winter"><img src="images/home/1000100953.jpg" width="715" height="1069" alt="Angler holding a walleye upright in winter" loading="lazy"></button>
+            </div>
             <div>
               <h2>Four Season Walleye guide</h2>
               <p>The Red River of the North and Lake Winnipeg will be excellent destinations for walleye fishing in
@@ -3328,12 +3980,9 @@
             </div>
           </article>
           <article class="k0">
-            <div class="pair" data-g="Fall greenback walleye"><button class="ph" data-full="images/home/walleye44.jpg"
-                aria-label="Enlarge photo: Angler in a yellow toque with a walleye"><img src="images/home/walleye44.jpg"
-                  alt="Angler in a yellow toque with a walleye" loading="lazy"></button><button class="ph"
-                data-full="images/home/walleye45.jpg"
-                aria-label="Enlarge photo: Angler holding a greenback walleye"><img src="images/home/walleye45.jpg"
-                  alt="Angler holding a greenback walleye" loading="lazy"></button></div>
+            <div class="pair single-photo" data-g="Fall greenback walleye" style="--guide-tracks: minmax(0, 1.21805792fr)">
+              <button class="ph" style="--guide-ratio: 715 / 587" data-full="images/home/1000100993.jpg" aria-label="Enlarge photo: Angler in a red jacket holding a walleye in a boat"><img src="images/home/1000100993.jpg" width="715" height="587" alt="Angler in a red jacket holding a walleye in a boat" loading="lazy"></button>
+            </div>
             <div>
               <h3>Fall Greenback Walleye Guided Fishing</h3>
               <p>The Fall greenback walleye run is a second part of Manitoba’s famous duo of world-class sport fishing
@@ -3347,14 +3996,10 @@
             </div>
           </article>
           <article class="k1">
-            <div class="pair" data-g="Lake Winnipeg ice fishing"><button class="ph"
-                data-full="images/home/walleye47.jpg"
-                aria-label="Enlarge photo: Angler on the ice of Lake Winnipeg with a giant walleye"><img
-                  src="images/home/walleye47.jpg" alt="Angler on the ice of Lake Winnipeg with a giant walleye"
-                  loading="lazy"></button><button class="ph" data-full="images/home/walleye49.jpg"
-                aria-label="Enlarge photo: Ice fisherman holding a walleye beside a truck"><img
-                  src="images/home/walleye49.jpg" alt="Ice fisherman holding a walleye beside a truck"
-                  loading="lazy"></button></div>
+            <div class="pair" data-g="Lake Winnipeg ice fishing" style="--guide-tracks: minmax(0, 1.40471513fr) minmax(0, 1.23299217fr)">
+              <button class="ph" style="--guide-ratio: 715 / 509" data-full="images/home/1000100967.jpg" aria-label="Enlarge photo: Angler wearing sunglasses holding a walleye on the ice"><img src="images/home/1000100967.jpg" width="715" height="509" alt="Angler wearing sunglasses holding a walleye on the ice" loading="lazy"></button>
+              <button class="ph" style="--guide-ratio: 2048 / 1661" data-full="images/home/walleye45.jpg" aria-label="Enlarge photo: Angler holding a large walleye on a frozen lake"><img src="images/home/walleye45.jpg" width="2048" height="1661" alt="Angler holding a large walleye on a frozen lake" loading="lazy"></button>
+            </div>
             <div>
               <h3>Guided Lake Winnipeg (Winter) Walleye Ice Fishing</h3>
               <p>About the third week in December, you can begin to ice fish on Lake Winnipeg. It’s never too early to
@@ -3370,13 +4015,9 @@
             </div>
           </article>
           <article class="k2">
-            <div class="pair" data-g="Spring and fall greenback walleye"><button class="ph"
-                data-full="images/home/open13.jpg"
-                aria-label="Enlarge photo: Angler holding a large greenback walleye on open water"><img
-                  src="images/home/open13.jpg" alt="Angler holding a large greenback walleye on open water"
-                  loading="lazy"></button><button class="ph" data-full="images/home/open12.jpg"
-                aria-label="Enlarge photo: Angler in the boat with a walleye"><img src="images/home/open12.jpg"
-                  alt="Angler in the boat with a walleye" loading="lazy"></button></div>
+            <div class="pair single-photo" data-g="Spring and fall greenback walleye" style="--guide-tracks: minmax(0, 1.70794824fr)">
+              <button class="ph" style="--guide-ratio: 924 / 541" data-full="images/home/home-1.jpg" aria-label="Enlarge photo: Angler holding a large walleye"><img src="images/home/home-1.jpg" width="924" height="541" alt="Angler holding a large walleye" loading="lazy"></button>
+            </div>
             <div>
               <h3>Spring and Fall Guided Greenback Walleye Trips</h3>
               <p>The Spring and Fall season presents a particularly short window for some of the lake’s hottest action.
@@ -3392,6 +4033,7 @@
             </div>
           </article>
         </div>
+
       </div>
     </section>
     <section class="fbk" id="facebook">
@@ -3414,30 +4056,14 @@
           </a>
           <aside class="feed" aria-label="Facebook feed"></aside>
           <div class="cols" id="cols" role="group" aria-label="Recent Facebook fishing photos">
-            <a href="https://www.facebook.com/photo.php?fbid=1574695728008397" target="_blank" rel="noopener"><img
-                src="images/facebook/fb-01.jpg" alt="Cat Eye Outfitter guest catch, October 26"
-                loading="lazy"><span>October 26</span></a>
-            <a href="https://www.facebook.com/photo.php?fbid=1574695748008395" target="_blank" rel="noopener"><img
-                src="images/facebook/fb-02.jpg" alt="Cat Eye Outfitter guest catch, October 26"
-                loading="lazy"><span>October 26</span></a>
-            <a href="https://www.facebook.com/photo.php?fbid=1574695731341730" target="_blank" rel="noopener"><img
-                src="images/facebook/fb-03.jpg" alt="Cat Eye Outfitter guest catch, October 26"
-                loading="lazy"><span>October 26</span></a>
-            <a href="https://www.facebook.com/photo.php?fbid=1574695721341731" target="_blank" rel="noopener"><img
-                src="images/facebook/fb-04.jpg" alt="Cat Eye Outfitter guest catch, October 26"
-                loading="lazy"><span>October 26</span></a>
-            <a href="https://www.facebook.com/photo.php?fbid=1574695751341728" target="_blank" rel="noopener"><img
-                src="images/facebook/fb-05.jpg" alt="Cat Eye Outfitter guest catch, October 26"
-                loading="lazy"><span>October 26</span></a>
-            <a href="https://www.facebook.com/photo.php?fbid=1572675178210452" target="_blank" rel="noopener"><img
-                src="images/facebook/fb-06.jpg" alt="Cat Eye Outfitter guest catch, October 24"
-                loading="lazy"><span>October 24</span></a>
-            <a href="https://www.facebook.com/photo.php?fbid=1569793435165293" target="_blank" rel="noopener"><img
-                src="images/facebook/fb-07.jpg" alt="Cat Eye Outfitter guest catch, October 21, Lake Winnipeg"
-                loading="lazy"><span>October 21, Lake&nbsp;Winnipeg</span></a>
-            <a href="https://www.facebook.com/photo.php?fbid=1569793441831959" target="_blank" rel="noopener"><img
-                src="images/facebook/fb-08.jpg" alt="Cat Eye Outfitter guest catch, October 21, Lake Winnipeg"
-                loading="lazy"><span>October 21, Lake&nbsp;Winnipeg</span></a>
+            <a href="https://www.facebook.com/photo.php?fbid=1574695728008397" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-01.jpg" width="1440" height="1080" alt="Angler displaying a large walleye against a winter sky" loading="lazy"></div><span>October 26</span></a>
+            
+            <a href="https://www.facebook.com/photo.php?fbid=1574695731341730" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-03.jpg" width="2048" height="1365" alt="Angler showing a large walleye inside a fishing shelter" loading="lazy"></div><span>October 26</span></a>
+            
+            <a href="https://www.facebook.com/photo.php?fbid=1574695751341728" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-05.jpg" width="1182" height="936" alt="Angler in a brown jacket holding a walleye on the ice" loading="lazy"></div><span>October 26</span></a>
+            <a href="https://www.facebook.com/photo.php?fbid=1572675178210452" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-06.jpg" width="2048" height="1366" alt="Angler handling a fish at an ice fishing hole" loading="lazy"></div><span>October 24</span></a>
+            <a href="https://www.facebook.com/photo.php?fbid=1569793435165293" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-07.jpg" width="640" height="424" alt="Smiling angler holding a walleye on the ice" loading="lazy"></div><span>October 21, Lake&nbsp;Winnipeg</span></a>
+            <a href="https://www.facebook.com/photo.php?fbid=1569793441831959" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-08.jpg" width="960" height="720" alt="Angler holding a large carp on a boat" loading="lazy"></div><span>October 21, Lake&nbsp;Winnipeg</span></a>
           </div>
         </div>
       </div>
@@ -3509,7 +4135,7 @@
         <h2>Contact us</h2>
         <a class="call" href="tel:1-888-228-3933">1-888-228-3933</a>
         <a class="mail" href="mailto:cateyeoutfitter@cateyeoutfitter.com">cateyeoutfitter@cateyeoutfitter.com</a>
-        <div class="go"><a class="btn red" href="#book-trip">Book Your Trip <span class="cta-arrow"
+        <div class="go"><a class="btn red" href="https://cateyefishing.com/packages.html">Book Your Trip <span class="cta-arrow"
               aria-hidden="true">→</span></a><a class="btn fb" href="https://www.facebook.com/CatEyeOutfitter/"
             target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path fill="currentColor"
