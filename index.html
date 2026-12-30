@@ -3734,6 +3734,26 @@
       }
     }
 
+    /* Four-season guide: equal photo frames with the complete fish visible. */
+    .wal .pair.equal-guide-photos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wal .pair.equal-guide-photos .ph {
+      aspect-ratio: 4 / 3;
+    }
+
+    .wal .pair.equal-guide-photos .ph img {
+      object-fit: contain;
+      object-position: center;
+    }
+
+    @media (max-width: 767px) {
+      .wal .pair.equal-guide-photos {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     /* More fishing photos: oversized feature plus a natural-ratio photo mosaic. */
     .catches-grid.mosaic-gallery {
       display: grid;
@@ -3870,7 +3890,7 @@
           <a class="btn red" href="https://cateyefishing.com/packages.html">Plan Your Trip <span class="cta-arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="cards">
-          <a href="https://cateyefishing.com/fallwalleye.html"><img src="images/home/1000100971.jpg" width="715" height="450" alt="Two anglers holding walleye beside a Cat Eye Outfitter vehicle" loading="lazy">
+          <a href="https://cateyefishing.com/fallwalleye.html"><img src="images/home/1000100971.jpeg" width="715" height="450" alt="Two anglers holding walleye beside a Cat Eye Outfitter vehicle" loading="lazy">
             <div>
               <h2>Red River Walleye Fishing</h2>
               <p>Each fall walleye migrate down from the sprawling waters of the 12th biggest freshwater lake in the
@@ -3963,9 +3983,9 @@
       <div class="in">
         <div class="stack">
           <article class="k3">
-            <div class="pair" data-g="Four season walleye" style="--guide-tracks: minmax(0, 1.58536585fr) minmax(0, 0.66884939fr)">
-              <button class="ph" style="--guide-ratio: 715 / 451" data-full="images/home/1000100975.jpeg" aria-label="Enlarge photo: Angler holding a large greenback walleye on the ice"><img src="images/home/1000100975.jpeg" width="715" height="451" alt="Angler holding a large greenback walleye on the ice" loading="lazy"></button>
-              <button class="ph" style="--guide-ratio: 715 / 1069" data-full="images/home/1000100953.jpg" aria-label="Enlarge photo: Angler holding a walleye upright in winter"><img src="images/home/1000100953.jpg" width="715" height="1069" alt="Angler holding a walleye upright in winter" loading="lazy"></button>
+            <div class="pair equal-guide-photos" data-g="Four season walleye">
+              <button class="ph" data-full="images/home/1000100975.jpeg" aria-label="Enlarge photo: Angler holding a large greenback walleye on the ice"><img src="images/home/1000100975.jpeg" width="715" height="451" alt="Angler holding a large greenback walleye on the ice" loading="lazy"></button>
+              <button class="ph" data-full="images/home/1000100953.jpeg" aria-label="Enlarge photo: Angler holding a walleye upright in winter"><img src="images/home/1000100953.jpeg" width="715" height="1069" alt="Angler holding a walleye upright in winter" loading="lazy"></button>
             </div>
             <div>
               <h2>Four Season Walleye guide</h2>
@@ -4056,14 +4076,14 @@
           </a>
           <aside class="feed" aria-label="Facebook feed"></aside>
           <div class="cols" id="cols" role="group" aria-label="Recent Facebook fishing photos">
-            <a href="https://www.facebook.com/photo.php?fbid=1574695728008397" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-01.jpg" width="1440" height="1080" alt="Angler displaying a large walleye against a winter sky" loading="lazy"></div><span>October 26</span></a>
+            <a href="https://www.facebook.com/photo.php?fbid=1574695728008397" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-01.jpeg" width="1440" height="1080" alt="Angler displaying a large walleye against a winter sky" loading="lazy"></div><span>October 26</span></a>
             
             <a href="https://www.facebook.com/photo.php?fbid=1574695731341730" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-03.jpg" width="2048" height="1365" alt="Angler showing a large walleye inside a fishing shelter" loading="lazy"></div><span>October 26</span></a>
             
             <a href="https://www.facebook.com/photo.php?fbid=1574695751341728" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-05.jpg" width="1182" height="936" alt="Angler in a brown jacket holding a walleye on the ice" loading="lazy"></div><span>October 26</span></a>
             <a href="https://www.facebook.com/photo.php?fbid=1572675178210452" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-06.jpg" width="2048" height="1366" alt="Angler handling a fish at an ice fishing hole" loading="lazy"></div><span>October 24</span></a>
             <a href="https://www.facebook.com/photo.php?fbid=1569793435165293" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-07.jpg" width="640" height="424" alt="Smiling angler holding a walleye on the ice" loading="lazy"></div><span>October 21, Lake&nbsp;Winnipeg</span></a>
-            <a href="https://www.facebook.com/photo.php?fbid=1569793441831959" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-08.jpg" width="960" height="720" alt="Angler holding a large carp on a boat" loading="lazy"></div><span>October 21, Lake&nbsp;Winnipeg</span></a>
+            <a href="https://www.facebook.com/photo.php?fbid=1569793441831959" target="_blank" rel="noopener"><div class="fb-photo"><img src="images/facebook/fb-08.jpeg" width="960" height="720" alt="Angler holding a large carp on a boat" loading="lazy"></div><span>October 21, Lake&nbsp;Winnipeg</span></a>
           </div>
         </div>
       </div>
