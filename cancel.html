@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Cancellation and Refund Policy | Cat Eye Outfitter</title>
-  <meta name="description" content="Review Cat Eye Outfitter's reservation and cancellation policy and download the fillable short notice booking authorization form.">
+  <meta name="description" content="Review Cat Eye Outfitter's reservation and cancellation policy and complete the short notice booking authorization form online.">
   <link rel="canonical" href="https://cateyefishing.com/cancel.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3023,103 +3023,123 @@
       }
     }
   
-    /* Inner-page layout shares the homepage's header, navigation and footer. */
-    body.cancel-page > header { height: 76px; }
-    body.cancel-page .cancel-main {text-align:left;background:#f6f9fb}
-    .cancel-main .cancel-hero {
-      position:relative;
-      background:radial-gradient(ellipse at 92% 20%,#71c4db35,transparent 58%),linear-gradient(115deg,#010937 0%,#0c4566 60%,#116b8f 100%);
-      color:#fff;overflow:hidden;padding:clamp(36px,5vw,70px) 0 clamp(42px,6vw,84px)
+    /* Cancellation page. Header, navigation and footer are shared with the homepage. */
+    body.cancel-page > header {height:76px}
+    body.cancel-page .cancel-main {text-align:left;background:#fff}
+    .cancel-main section[id] {scroll-margin-top:100px}
+
+    .cx-hero {background:linear-gradient(#5dbfe0,#c4e8f4 72%,#e6f5fa);padding:clamp(32px,4vw,60px) 0 clamp(110px,10vw,150px)}
+    .cx-hero .in {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center}
+    .cancel-main .cx-hero h1 {font-size:clamp(38px,5.2vw,78px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--navy)!important;margin:0 0 22px}
+    .cancel-main .cx-hero p {max-width:52ch;font-size:18px;line-height:1.6;color:var(--navy);margin:0 0 28px}
+    .cx-go {display:flex;flex-wrap:wrap;gap:12px}
+    .cancel-main .cx-photo {width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+
+    /* River line: same motif as the Lockport to Selkirk line on the homepage */
+    .cancel-main .cx-line {margin-top:calc(clamp(64px,6vw,96px)*-1);background:#fff;border-radius:28px;padding:clamp(24px,3vw,44px);box-shadow:var(--sh)}
+    .cancel-main .cx-line h2 {font-size:clamp(23px,2vw,30px);text-transform:none;margin:0 0 28px}
+    .cx-line ol {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+    .cx-line li {position:relative;padding:36px 22px 0 0}
+    .cx-line li::before {content:"";position:absolute;left:0;right:0;top:8px;height:6px;background:var(--teal)}
+    .cx-line li:last-child::before {display:none}
+    .cx-line li::after {content:"";position:absolute;left:0;top:0;width:22px;height:22px;border:5px solid var(--navy);border-radius:50%;background:#fff}
+    .cancel-main .cx-line h3 {font-size:18px;text-transform:none;line-height:1.3;margin:0 0 6px}
+    .cancel-main .cx-line p {font-size:15px;line-height:1.55;margin:0}
+
+    .cx-terms {padding:clamp(52px,6vw,96px) 0}
+    .cx-terms .in {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,100px);align-items:start}
+    .cx-toc {position:sticky;top:110px}
+    .cancel-main .cx-toc h2 {font-size:clamp(28px,2.7vw,42px);margin:0 0 24px}
+    .cx-toc ol {margin:0;padding:0 0 0 1.4em;color:var(--teal);font-weight:700}
+    .cx-toc li {padding:5px 0 5px 4px}
+    .cx-index a {text-decoration:none;font-size:15px;line-height:1.45;color:var(--teal)}
+    .cx-index a:hover {color:var(--navy);text-decoration:underline}
+    .cancel-main .term {padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid #cfe0e8}
+    .cancel-main .term h3 {font-size:clamp(20px,1.6vw,24px);line-height:1.25;text-transform:none;margin:0 0 12px}
+    .cancel-main .term h3 span {color:var(--teal)}
+    .cancel-main .term p {font-size:16px;line-height:1.7;max-width:70ch;margin:0 0 12px}
+    .cancel-main .policy-inline-link {font-weight:700}
+    .cancel-main .policy-notice {display:grid;grid-template-columns:25px minmax(0,1fr);gap:13px;background:#fff3f1;border-radius:14px;padding:20px 22px}
+    .cancel-main .policy-notice strong,.cancel-main .policy-notice svg {color:var(--red)}
+    .cancel-main .policy-notice p {margin:0;font-size:16px;line-height:1.6}
+
+    .cx-auth {background:linear-gradient(#0e5a7a,#0a3f63);border-radius:44px 44px 0 0;padding:clamp(44px,5.5vw,88px) 0 calc(clamp(44px,5.5vw,88px) + clamp(80px,9vw,150px))}
+    .cx-auth .in {display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(30px,5vw,80px);align-items:start}
+    .cx-side {position:sticky;top:110px}
+    .cancel-main .cx-side h2 {color:#fff;font-size:clamp(28px,2.7vw,42px);margin:0 0 18px}
+    .cancel-main .cx-side p {color:#dcedf5;font-size:16px;line-height:1.65;margin:0 0 16px}
+    .cancel-main .cx-side a {color:#fff}
+    .cancel-main .cx-side .cx-warn {color:#fff;font-weight:800}
+    .cx-help {border-top:1px solid #ffffff4d;margin-top:28px;padding-top:24px}
+    .cancel-main .cx-help h3 {color:#fff;font-size:18px;text-transform:none;margin:0 0 8px}
+    .cx-help a {display:block;font-weight:600;overflow-wrap:anywhere}
+    .cancel-main .cx-help .cx-tel {font-size:28px;font-weight:800;letter-spacing:-.02em;text-decoration:none;line-height:1.4}
+    .cx-panel {background:#fff;border-radius:28px;padding:clamp(22px,3.2vw,48px)}
+
+    .cancel-main .auth-form {display:grid;gap:16px;margin:0}
+    .cancel-main .auth-form h3 {font-size:16px;line-height:1.4;font-weight:800;text-transform:none;letter-spacing:0;margin:0;padding-bottom:8px;border-bottom:1px solid #bfe0ed}
+    .cancel-main .auth-form h3:not(:first-child) {margin-top:8px}
+    .cancel-main .auth-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+    .cancel-main .auth-wide {grid-column:1/-1}
+    .cancel-main .auth-field label {display:block;font-size:13px;line-height:1.4;font-weight:700;color:var(--navy);margin:0 0 6px}
+    .cancel-main .auth-field input:not([type=checkbox]),.cancel-main .auth-field select {display:block;width:100%;height:48px;padding:10px 12px;border:1px solid #7f9dac;border-radius:10px;background:#f7fbfd;color:var(--navy);font-size:16px;font-weight:500}
+    .cancel-main .auth-field input::placeholder {color:#5d6b80;opacity:1}
+    .cancel-main .auth-field [aria-invalid=true] {border-color:var(--red)!important;background:#fff6f5!important}
+    .cancel-main .auth-field .auth-check {display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start;font-size:14px;font-weight:600;line-height:1.55;margin:0;cursor:pointer}
+    .cancel-main .auth-check input {width:22px;height:22px;margin:0;accent-color:var(--teal)}
+    .cancel-main .auth-form .auth-error {font-size:13px;line-height:1.4;font-weight:700;color:var(--red);margin:5px 0 0}
+    .cancel-main .auth-terms {display:grid;gap:10px}
+    .cancel-main .auth-terms p {font-size:14px;line-height:1.6;margin:0}
+    .cancel-main .auth-trap {position:absolute;left:-9999px}
+    .cancel-main .auth-submit {width:100%;min-height:52px;justify-content:center;border:0;cursor:pointer}
+    .cancel-main .auth-submit:disabled {opacity:.65;cursor:wait;transform:none}
+    .cancel-main .auth-form .auth-status {margin:0;padding:12px 14px;border:1px solid #efc6c2;border-radius:10px;background:#fff3f1;color:var(--red);font-size:14px;line-height:1.55;font-weight:700}
+    .cancel-main .auth-success {padding:20px;border:1px solid #bfe0ed;border-radius:13px;background:var(--ice)}
+    .cancel-main .auth-success h3 {font-size:20px;text-transform:none;margin:0 0 8px}
+    .cancel-main .auth-success p {font-size:15px;margin:0}
+    .cancel-main .auth-form {gap:20px}
+    .cancel-main .auth-form h3 {font-size:20px;border:0;padding:0}
+    .cancel-main .auth-form h3:not(:first-child) {margin-top:18px}
+    .cancel-main .auth-grid {gap:18px}
+    .cancel-main .auth-six {grid-template-columns:repeat(6,minmax(0,1fr))}
+    .cancel-main .auth-six > .auth-field {grid-column:span 3}
+    .cancel-main .auth-six > .auth-field:nth-child(n+5) {grid-column:span 2}
+    .cancel-main .auth-sign {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+    .cancel-main .auth-grid {align-items:start}
+    .cancel-main .auth-field label {font-size:14px}
+    .cancel-main .auth-field input:not([type=checkbox]),.cancel-main .auth-field select {height:52px}
+    .cancel-main .auth-terms {background:var(--ice);border-radius:14px;padding:20px 22px}
+    .cancel-main .auth-terms p {font-size:15px}
+    .cancel-main .auth-field .auth-check {font-size:16px}
+    .cancel-main .auth-submit {min-height:56px;font-size:17px}
+
+    @media(max-width:1340px) {
+      .cx-auth .in {grid-template-columns:minmax(0,1fr)}
+      .cx-side {position:static}
     }
-    .cancel-main .cancel-hero .in {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(26px,5vw,72px);align-items:center}
-    .cancel-main .cancel-hero-copy {position:relative;z-index:2;min-width:0}
-    .cancel-main .cancel-crumb {font-size:13px;font-weight:600;color:#c8e7f3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px}
-    .cancel-main .cancel-crumb a {color:#e2f3f8;text-decoration:none}
-    .cancel-main .cancel-crumb a:hover {text-decoration:underline}
-    .cancel-main .cancel-hero h1 {font-size:clamp(36px,4.1vw,60px);font-weight:800;line-height:1.07;letter-spacing:-.035em;color:#fff;text-wrap:balance;max-width:700px;margin:0 0 18px}
-    .cancel-main .cancel-hero p:not(.cancel-crumb) {max-width:620px;font-size:17px;line-height:1.65;color:#d8eef6;margin:0 0 24px}
-    .cancel-main .cancel-hero .btn {margin:0}
-    .cancel-main .cancel-photo {margin:0;min-width:0;width:100%;height:auto;position:relative;padding:9px;border:1px solid #ffffff48;border-radius:24px;background:linear-gradient(155deg,#ffffff26,#ffffff08);box-shadow:0 24px 55px #000b2b60;isolation:isolate}
-    .cancel-main .cancel-photo img {width:100%;height:auto;aspect-ratio:1078/718;display:block;object-fit:contain;border-radius:15px}
-    .cancel-main .cancel-photo::after {content:"";position:absolute;inset:9px;pointer-events:none;border:1px solid #ffffff30;border-radius:15px}
-    .cancel-main .cancel-layout {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.9fr);gap:clamp(26px,3.5vw,54px);padding:clamp(36px,5vw,68px) 0 clamp(46px,6vw,86px);align-items:start}
-    .cancel-main .policy-wrap {min-width:0}
-    .cancel-main .cancel-section-title {font-size:clamp(25px,2.3vw,34px);letter-spacing:-.02em;line-height:1.2;margin:0 0 18px;text-wrap:balance}
-    .cancel-main .policy-entries {background:#fff;border:1px solid #d9e6ed;border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #01093709}
-    .cancel-main .policy-entry {display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:clamp(20px,2.5vw,30px);border-bottom:1px solid #e3ebf0;align-items:start}
-    .cancel-main .policy-entry:last-child {border-bottom:0}
-    .cancel-main .policy-index {width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--teal);background:var(--ice);border-radius:12px}
-    .cancel-main .policy-text {min-width:0}
-    .cancel-main .policy-text h2 {font-size:clamp(19px,1.7vw,24px);line-height:1.26;font-weight:800;margin:0 0 12px;color:var(--navy);text-wrap:balance}
-    .cancel-main .policy-text p {font-size:15px;line-height:1.75;color:var(--ink);margin:0 0 12px;text-wrap:pretty}
-    .cancel-main .policy-text p:last-child {margin-bottom:0}
-    .cancel-main .policy-inline-link {display:inline-flex;gap:8px;margin-top:5px;align-items:center;font-size:14px;font-weight:800;text-decoration:none;color:var(--teal)}
-    .cancel-main .policy-inline-link:hover {text-decoration:underline}
-    .cancel-main .policy-notice {display:grid;grid-template-columns:25px minmax(0,1fr);gap:13px;background:#fff3f1;border:1px solid #efd0cc;border-left:4px solid var(--red);border-radius:14px;margin:20px 0 0;padding:17px 20px}
-    .cancel-main .policy-notice strong {color:var(--red)}
-    .cancel-main .policy-notice p {margin:0;font-size:14px;line-height:1.7}
-    .cancel-main .policy-notice svg {margin-top:4px;color:var(--red)}
-    .cancel-main .cancel-side {min-width:0;display:grid;gap:20px}
-    .cancel-main .authorization-card {background:#fff;border:1px solid #d6e3ea;border-radius:22px;overflow:hidden;box-shadow:0 12px 38px #01093710;scroll-margin-top:95px}
-    .cancel-main .authorization-head {background:linear-gradient(125deg,var(--navy),#0c496a);padding:26px;color:#fff;display:grid;gap:12px}
-    .cancel-main .authorization-head .pdf-symbol {display:grid;place-items:center;width:46px;height:46px;background:#ffffff16;border:1px solid #ffffff30;border-radius:12px;color:#d3edf7}
-    .cancel-main .authorization-head h2 {color:#fff;font-size:clamp(22px,2.1vw,29px);line-height:1.2;letter-spacing:-.015em;margin:0}
-    .cancel-main .authorization-head p {color:#d8ebf5;font-size:14px;line-height:1.6;margin:0}
-    .cancel-main .authorization-body {padding:25px;display:grid;gap:14px}
-    .cancel-main .form-actions {display:grid;gap:9px}
-    .cancel-main .form-actions a {display:flex;width:100%;justify-content:center;align-items:center;text-align:center;font-size:15px;min-height:49px;margin:0;padding:12px 15px}
-    .cancel-main .form-actions .open-pdf {border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:12px;line-height:1.4;text-decoration:none;font-weight:800}
-    .cancel-main .form-actions .open-pdf:hover {background:var(--ice)}
-    .cancel-main .form-instructions {list-style:none;margin:5px 0 1px;padding:0;display:grid;gap:18px}
-    .cancel-main .form-instructions li {display:grid;grid-template-columns:31px minmax(0,1fr);gap:11px;align-items:start}
-    .cancel-main .step-number {width:30px;height:30px;border:1px solid #bfe0ed;background:var(--ice);color:var(--teal);border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
-    .cancel-main .form-instructions h3 {font-size:15px;line-height:1.4;margin:1px 0 5px;font-weight:800}
-    .cancel-main .form-instructions p {font-size:14px;margin:0;line-height:1.65;color:var(--ink)}
-    .cancel-main .email-link {display:flex;justify-content:center;align-items:center;gap:9px;width:100%;min-height:49px;padding:12px 14px;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:12px;font-weight:800;font-size:14px;line-height:1.5;text-decoration:none;text-align:center;overflow-wrap:anywhere;transition:background .2s,border-color .2s}
-    .cancel-main .email-link:hover {background:var(--teal);border-color:var(--teal);color:#fff}
-    .cancel-main .email-link:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
-    .cancel-main .email-link svg {flex-shrink:0}
-    .cancel-main .email-link span {min-width:0;overflow-wrap:anywhere}
-    .cancel-main .secure-note {background:var(--ice);border-radius:13px;padding:15px;font-size:13px;line-height:1.65;color:var(--ink)}
-    .cancel-main .secure-note strong {display:block;color:var(--navy);margin-bottom:6px}
-    .cancel-main .secure-note .warning {color:var(--red);font-weight:800}
-    .cancel-main .cancel-contact {background:#fff;padding:22px 25px;border:1px solid #d6e3ea;border-radius:19px}
-    .cancel-main .cancel-contact h2 {font-size:19px;line-height:1.35;margin:0 0 8px}
-    .cancel-main .cancel-contact p {font-size:14px;margin:0 0 10px;line-height:1.6}
-    .cancel-main .cancel-contact a {display:block;font-weight:700;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-    .cancel-main .cancel-contact .contact-phone {color:var(--teal);font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0 0 5px}
     @media(max-width:1000px) {
-      .cancel-main .cancel-layout {grid-template-columns:minmax(0,1fr)}
-      .cancel-main .cancel-side {grid-row:1;grid-template-columns:minmax(0,1fr) minmax(220px,.42fr);align-items:start}
-      .cancel-main .cancel-hero .in {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+      .cx-terms .in,.cx-auth .in {grid-template-columns:minmax(0,1fr)}
+      .cx-toc,.cx-side {position:static}
+      .cx-line ol {grid-template-columns:minmax(0,1fr)}
+      .cx-line li {padding:0 0 26px 42px}
+      .cx-line li:last-child {padding-bottom:0}
+      .cx-line li::before {left:8px;right:auto;top:0;width:6px;height:100%}
     }
     @media(max-width:767px) {
       body.cancel-page > header {height:68px}
-      .cancel-main .cancel-hero {padding:28px 0 35px}
-      .cancel-main .cancel-hero .in {display:grid;grid-template-columns:1fr;gap:23px;text-align:left}
-      .cancel-main .cancel-hero h1 {font-size:clamp(34px,8vw,44px);margin:0 0 13px}
-      .cancel-main .cancel-hero p:not(.cancel-crumb) {font-size:16px;margin-bottom:20px}
-      .cancel-main .cancel-photo {padding:6px;border-radius:19px;max-width:640px;justify-self:center}
-      .cancel-main .cancel-photo img {border-radius:12px}
-      .cancel-main .cancel-photo::after {inset:6px;border-radius:12px}
-      .cancel-main .cancel-side {grid-template-columns:1fr;gap:15px}
-      .cancel-main .cancel-layout {padding:30px 0 44px}
-      .cancel-main .policy-entry {grid-template-columns:36px minmax(0,1fr);gap:12px;padding:18px 14px}
-      .cancel-main .policy-index {width:34px;height:34px;border-radius:9px;font-size:13px}
-      .cancel-main .policy-text h2 {font-size:19px}
-      .cancel-main .policy-text p {font-size:15px;line-height:1.72}
-      .cancel-main .authorization-body,.cancel-main .authorization-head {padding:21px}
-      .cancel-main .cancel-contact {padding:19px}
+      .cx-hero .in {grid-template-columns:minmax(0,1fr)}
+      .cx-go .btn {flex:1 1 100%;justify-content:center}
+      .cx-auth {border-radius:28px 28px 0 0}
+      .cancel-main .auth-six > .auth-field:nth-child(n) {grid-column:1/-1}
+      .cancel-main .auth-sign {grid-template-columns:minmax(0,1fr)}
     }
     @media print {
-      body.cancel-page > header, body.cancel-page > footer, body.cancel-page > .callbar, .cancel-main .cancel-photo, .cancel-main .cancel-side, .cancel-main .cancel-hero .btn, .cancel-main .cancel-crumb {display:none!important}
-      .cancel-main, .cancel-main .cancel-hero {background:white!important;color:#000!important;padding:0!important}
-      .cancel-main .cancel-hero h1,.cancel-main .cancel-hero p:not(.cancel-crumb) {color:#000!important}
-      .cancel-main .cancel-layout,.cancel-main .cancel-hero .in {display:block!important;padding:12px 0!important}
-      .cancel-main .policy-entries{box-shadow:none;border:0}
-      .cancel-main .policy-entry{break-inside:avoid;box-shadow:none}
+      body.cancel-page > header,body.cancel-page > footer,body.cancel-page > .callbar,.cx-photo,.cx-go,.cx-index,.cx-auth {display:none!important}
+      .cx-hero,.cx-terms {background:none;padding:12px 0}
+      .cx-hero .in,.cx-terms .in {display:block}
+      .cancel-main .cx-line {margin:0;box-shadow:none;padding:12px 0}
+      .term {break-inside:avoid}
     }
-
   </style>
 </head>
 <body class="cancel-page" data-slide="0">
@@ -3143,53 +3163,143 @@
     </div>
   </header>
 <main id="main" class="cancel-main">
-  <section class="cancel-hero">
+  <section class="cx-hero">
     <div class="in">
-      <div class="cancel-hero-copy">
-        <p class="cancel-crumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Cancellation and Refund Policy</span></p>
+      <div class="cx-copy">
         <h1>Cancellation and Refund Policy</h1>
         <p>Please review these reservation, cancellation and payment conditions before confirming your guided fishing trip.</p>
-        <!-- <a class="btn red" href="pdf/Cat_Eye_Preauthorization.pdf" target="_blank" rel="noopener">Download Fillable PDF <span class="cta-arrow" aria-hidden="true">↓</span></a> -->
+        <div class="cx-go"><a class="btn red" href="#authorization-form">Fill in the authorization form</a><a class="btn white" href="#terms">Read the full terms</a></div>
       </div>
-      <figure class="cancel-photo"><img src="images/facebook/fb-07.jpg" alt="Cat Eye Outfitter angler holding a large walleye on a fishing boat" width="1078" height="718" fetchpriority="high"></figure>
+      <img class="cx-photo" src="images/facebook/fb-07.jpg" alt="Cat Eye Outfitter guest holding a large walleye on the ice" width="640" height="424" fetchpriority="high">
     </div>
   </section>
-  <div class="in cancel-layout">
-    <div class="policy-wrap">
-      <h2 class="cancel-section-title">Reservation and cancellation terms</h2>
-      <div class="policy-entries"><section class="policy-entry" id="policy-1"><div class="policy-index" aria-hidden="true">01</div><div class="policy-text"><h2>Reservations and Deposits</h2><p>A deposit of 25% of the total booking cost is required to secure a fishing reservation. Deposits are nonrefundable but may be transferred as a credit toward another available Cat Eye Outfitter fishing trip within one year.</p><p>A reservation is not confirmed until the required payment has been received.</p></div></section>
-<section class="policy-entry" id="policy-2"><div class="policy-index" aria-hidden="true">02</div><div class="policy-text"><h2>Final Payment</h2><p>Unless otherwise specified in the individual booking agreement, the remaining balance is due sixty days before the scheduled fishing trip. Short notice reservations may require full payment at the time of booking. Once final payment has been received, the amount paid becomes nonrefundable, subject to the fishing credit provisions below and applicable law.</p></div></section>
-<section class="policy-entry" id="policy-3"><div class="policy-index" aria-hidden="true">03</div><div class="policy-text"><h2>Customer Cancellations and No Shows</h2><p>When a customer cancels a fully paid reservation, the amount paid becomes a credit toward another available fishing trip with Cat Eye Outfitter. This applies even to cancellations made immediately before departure and to customers who do not appear for their scheduled trip.</p><p>The credit is valid for one year from the original scheduled fishing date.</p><p>Credits are subject to guide availability and suitable fishing conditions. Any difference in the price of a replacement trip is the customer&#x27;s responsibility.</p></div></section>
-<section class="policy-entry" id="policy-4"><div class="policy-index" aria-hidden="true">04</div><div class="policy-text"><h2>Weather and Safety Cancellations</h2><p>Cat Eye Outfitter may cancel or postpone a fishing trip when weather, ice, water or other conditions make the trip unsafe. When Cat Eye Outfitter cancels for safety reasons, the customer owes nothing further. Payments already received will be refunded (less the cost of credit card refund charges) unless the customer agrees to apply their paid reservation toward another available fishing date. The final decision concerning safe operating conditions rests with Cat Eye Outfitter.</p></div></section>
-<section class="policy-entry" id="policy-5"><div class="policy-index" aria-hidden="true">05</div><div class="policy-text"><h2>Short Notice Bookings and Credit Card Preauthorization</h2><p>For bookings made approximately six to seven days before the trip, a written agreement may authorize a credit card preauthorization hold to secure the date. Where cash payment has been arranged, full cash payment is due before departure and the hold is released upon receipt of that payment. If a late cancellation or no show occurs, Cat Eye Outfitter may capture the agreed amount as permitted by the written authorization. Any captured amount becomes a credit toward a future trip, valid for one year from the date of the charge.</p><a class="policy-inline-link" href="#authorization-form">Download the fillable authorization form <span aria-hidden="true">→</span></a></div></section>
-<section class="policy-entry" id="policy-6"><div class="policy-index" aria-hidden="true">06</div><div class="policy-text"><h2>Discretionary Refunds</h2><p>Cat Eye Outfitter may, at its discretion, authorize an exception and issue a refund. In such cases, the customer is responsible for applicable nonrecoverable processing fees associated with the refund, where permitted by law. Refunds required by law will be handled according to those requirements.</p></div></section>
-<section class="policy-entry" id="policy-7"><div class="policy-index" aria-hidden="true">07</div><div class="policy-text"><h2>Acceptance of Terms</h2><p>By making a deposit or final payment, or by accepting a written reservation agreement, the customer acknowledges the applicable reservation and cancellation terms.</p></div></section>
-</div>
-      <div class="policy-notice"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.8 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg><p><strong>Important:</strong> A customer cancellation after full payment normally results in a fishing credit, not a cash refund, except where Cat Eye Outfitter authorizes a refund or the law requires one.</p></div>
+
+  <section class="cx-line in" aria-labelledby="line-title">
+    <h2 id="line-title">From booking to fishing day</h2>
+    <ol>
+      <li><h3>You book</h3><p>A 25% deposit secures your reservation.</p></li>
+      <li><h3>60 days before</h3><p>The remaining balance is due, unless your booking agreement says otherwise.</p></li>
+      <li><h3>About 6 to 7 days before</h3><p>Booking this late? A card hold can secure the date. <a href="#authorization-form">Use the form below.</a></p></li>
+      <li><h3>Fishing day</h3><p>If we cancel for unsafe conditions, you choose a refund, less card refund charges, or a new date.</p></li>
+      <li><h3>Up to 1 year after</h3><p>If you cancelled a fully paid trip, use your credit within one year of the original date.</p></li>
+    </ol>
+  </section>
+
+  <section class="cx-terms" id="terms" aria-labelledby="terms-title">
+    <div class="in">
+      <div class="cx-toc">
+        <h2 id="terms-title">Reservation and cancellation terms</h2>
+        <div class="cx-index" role="navigation" aria-label="Policy sections"><ol>
+          <li><a href="#policy-1">Reservations and Deposits</a></li>
+          <li><a href="#policy-2">Final Payment</a></li>
+          <li><a href="#policy-3">Customer Cancellations and No Shows</a></li>
+          <li><a href="#policy-4">Weather and Safety Cancellations</a></li>
+          <li><a href="#policy-5">Short Notice Bookings and Credit Card Preauthorization</a></li>
+          <li><a href="#policy-6">Discretionary Refunds</a></li>
+          <li><a href="#policy-7">Acceptance of Terms</a></li>
+        </ol></div>
+      </div>
+      <div class="cx-list">
+        <section class="term" id="policy-1"><h3><span>1.</span> Reservations and Deposits</h3><p>A deposit of 25% of the total booking cost is required to secure a fishing reservation. Deposits are nonrefundable but may be transferred as a credit toward another available Cat Eye Outfitter fishing trip within one year.</p><p>A reservation is not confirmed until the required payment has been received.</p></section>
+        <section class="term" id="policy-2"><h3><span>2.</span> Final Payment</h3><p>Unless otherwise specified in the individual booking agreement, the remaining balance is due sixty days before the scheduled fishing trip. Short notice reservations may require full payment at the time of booking. Once final payment has been received, the amount paid becomes nonrefundable, subject to the fishing credit provisions below and applicable law.</p></section>
+        <section class="term" id="policy-3"><h3><span>3.</span> Customer Cancellations and No Shows</h3><p>When a customer cancels a fully paid reservation, the amount paid becomes a credit toward another available fishing trip with Cat Eye Outfitter. This applies even to cancellations made immediately before departure and to customers who do not appear for their scheduled trip.</p><p>The credit is valid for one year from the original scheduled fishing date.</p><p>Credits are subject to guide availability and suitable fishing conditions. Any difference in the price of a replacement trip is the customer&#x27;s responsibility.</p></section>
+        <section class="term" id="policy-4"><h3><span>4.</span> Weather and Safety Cancellations</h3><p>Cat Eye Outfitter may cancel or postpone a fishing trip when weather, ice, water or other conditions make the trip unsafe. When Cat Eye Outfitter cancels for safety reasons, the customer owes nothing further. Payments already received will be refunded (less the cost of credit card refund charges) unless the customer agrees to apply their paid reservation toward another available fishing date. The final decision concerning safe operating conditions rests with Cat Eye Outfitter.</p></section>
+        <section class="term" id="policy-5"><h3><span>5.</span> Short Notice Bookings and Credit Card Preauthorization</h3><p>For bookings made approximately six to seven days before the trip, a written agreement may authorize a credit card preauthorization hold to secure the date. Where cash payment has been arranged, full cash payment is due before departure and the hold is released upon receipt of that payment. If a late cancellation or no show occurs, Cat Eye Outfitter may capture the agreed amount as permitted by the written authorization. Any captured amount becomes a credit toward a future trip, valid for one year from the date of the charge.</p><a class="policy-inline-link" href="#authorization-form">Complete the authorization form</a></section>
+        <section class="term" id="policy-6"><h3><span>6.</span> Discretionary Refunds</h3><p>Cat Eye Outfitter may, at its discretion, authorize an exception and issue a refund. In such cases, the customer is responsible for applicable nonrecoverable processing fees associated with the refund, where permitted by law. Refunds required by law will be handled according to those requirements.</p></section>
+        <section class="term" id="policy-7"><h3><span>7.</span> Acceptance of Terms</h3><p>By making a deposit or final payment, or by accepting a written reservation agreement, the customer acknowledges the applicable reservation and cancellation terms.</p></section>
+        <div class="policy-notice"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.8 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg><p><strong>Important:</strong> A customer cancellation after full payment normally results in a fishing credit, not a cash refund, except where Cat Eye Outfitter authorizes a refund or the law requires one.</p></div>
+      </div>
     </div>
-    <aside class="cancel-side">
-      <section id="authorization-form" class="authorization-card" aria-labelledby="authorization-title">
-        <div class="authorization-head">
-          <div class="pdf-symbol"><svg aria-hidden="true" width="25" height="27" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 1h12l6 6v20H3zM15 1v6h6M7 13h10M7 17h10M7 21h7"/></svg></div>
-          <h2 id="authorization-title">Credit Card Preauthorization Agreement</h2>
-          <p>For short notice bookings that require written authorization. Complete this fillable PDF electronically, then save, print or email it.</p>
-        </div>
-        <div class="authorization-body">
-          <div class="form-actions">
-            <a class="btn red" href="pdf/Cat_Eye_Preauthorization.pdf" target="_blank" rel="noopener">Download Fillable PDF <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></a>
+  </section>
+
+  <section class="cx-auth" id="authorization-form" aria-labelledby="authorization-title">
+    <div class="in">
+      <div class="cx-side">
+        <h2 id="authorization-title">Credit card preauthorization agreement</h2>
+        <p>For short notice bookings that require written authorization. Complete the form and send it online.</p>
+        <p class="cx-warn">Do not enter or email your complete credit card number or security code.</p>
+        <p>Credit card information will be obtained separately through a secure method. Your reservation is not secured until the completed agreement has been received and the credit card preauthorization has been successfully processed.</p>
+        <div class="cx-help"><h3>Questions about your reservation?</h3><a class="cx-tel" href="tel:1-888-228-3933">1-888-228-3933</a><a href="mailto:cateyeoutfitter@cateyeoutfitter.com">cateyeoutfitter@cateyeoutfitter.com</a></div>
+      </div>
+      <div class="cx-panel">
+          <form id="auth-form" class="auth-form" action="send-authorization.php" method="post">
+            <h3>1. Booking and cardholder details</h3>
+            <div class="auth-grid auth-six">
+              <div class="auth-field">
+                <label for="cardholder_full_name">Cardholder full name</label>
+                <input id="cardholder_full_name" name="cardholder_full_name" type="text" maxlength="100" autocomplete="name" required aria-describedby="cardholder_full_name-error">
+                <p class="auth-error" id="cardholder_full_name-error" hidden></p>
+              </div>
+              <div class="auth-field">
+                <label for="email_address">Email address</label>
+                <input id="email_address" name="email_address" type="email" maxlength="100" autocomplete="email" required aria-describedby="email_address-error">
+                <p class="auth-error" id="email_address-error" hidden></p>
+              </div>
+              <div class="auth-field">
+                <label for="fishing_dates">Fishing date(s)</label>
+                <input id="fishing_dates" name="fishing_dates" type="text" maxlength="100" placeholder="e.g. May 14 to 16, 2027" required aria-describedby="fishing_dates-error">
+                <p class="auth-error" id="fishing_dates-error" hidden></p>
+              </div>
+              <div class="auth-field">
+                <label for="telephone">Telephone</label>
+                <input id="telephone" name="telephone" type="tel" maxlength="40" autocomplete="tel" required aria-describedby="telephone-error">
+                <p class="auth-error" id="telephone-error" hidden></p>
+              </div>
+              <div class="auth-field">
+                <label for="authorized_max_amount">Authorized maximum amount</label>
+                <input id="authorized_max_amount" name="authorized_max_amount" type="text" inputmode="decimal" maxlength="12" placeholder="0.00" required aria-describedby="authorized_max_amount-error">
+                <p class="auth-error" id="authorized_max_amount-error" hidden></p>
+              </div>
+              <div class="auth-field">
+                <label for="currency">Currency (CAD/USD)</label>
+                <select id="currency" name="currency" required aria-describedby="currency-error">
+                  <option value="">Select</option>
+                  <option value="CAD">CAD</option>
+                  <option value="USD">USD</option>
+                </select>
+                <p class="auth-error" id="currency-error" hidden></p>
+              </div>
+              <div class="auth-field">
+                <label for="card_last_four_digits">Card last four digits only</label>
+                <input id="card_last_four_digits" name="card_last_four_digits" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" title="Last four digits only" required aria-describedby="card_last_four_digits-error">
+                <p class="auth-error" id="card_last_four_digits-error" hidden></p>
+              </div>
+            </div>
+            <h3>2. Authorization and payment terms</h3>
+            <div class="auth-terms">
+              <p>I authorize Cat Eye Outfitter to place a temporary credit card hold up to the amount stated above to secure the fishing dates listed on this agreement.</p>
+              <p>Full payment is due in cash before departure. Upon receipt of cash payment, Cat Eye Outfitter will release the hold. My card issuer determines when the released funds become available.</p>
+              <p>If I cancel within the applicable short notice cancellation period or fail to appear, I authorize Cat Eye Outfitter to capture the amount permitted under Section 5, not exceeding the authorized maximum. Any amount captured becomes a credit valid for one year from the charge date, subject to the cancellation policy.</p>
+              <p>If Cat Eye Outfitter cancels for unsafe conditions, no cancellation charge applies and the hold will be released. I acknowledge that I have received and agree to the applicable cancellation policy.</p>
+            </div>
+            <h3>3. Cardholder consent</h3>
+            <div class="auth-field">
+              <label class="auth-check" for="consent_agreed"><input id="consent_agreed" name="consent_agreed" type="checkbox" value="Yes" required aria-describedby="consent_agreed-error"><span>I agree to the terms above and authorize the stated transaction.</span></label>
+              <p class="auth-error" id="consent_agreed-error" hidden></p>
+            </div>
+            <div class="auth-grid auth-sign">
+              <div class="auth-field">
+                <label for="typed_signature">Typed full name (electronic signature)</label>
+                <input id="typed_signature" name="typed_signature" type="text" maxlength="100" autocomplete="off" required aria-describedby="typed_signature-error">
+                <p class="auth-error" id="typed_signature-error" hidden></p>
+              </div>
+              <div class="auth-field">
+                <label for="date_signed">Date signed</label>
+                <input id="date_signed" name="date_signed" type="date" required aria-describedby="date_signed-error">
+                <p class="auth-error" id="date_signed-error" hidden></p>
+              </div>
+            </div>
+            <div class="auth-trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <button class="btn red auth-submit" type="submit">Send authorization</button>
+            <p id="auth-status" class="auth-status" role="alert" hidden></p>
+          </form>
+          <div id="auth-success" class="auth-success" tabindex="-1" hidden>
+            <h3>Authorization sent</h3>
+            <p>Thank you. Cat Eye Outfitter has your authorization details and will contact you about the credit card preauthorization.</p>
           </div>
-          <ol class="form-instructions">
-            <li><span class="step-number" aria-hidden="true">1</span><div><h3>Complete and sign</h3><p>Open the PDF in a compatible PDF viewer such as Adobe Acrobat Reader. Complete the fields, check the consent box, and type your full name and date.</p></div></li>
-            <li><span class="step-number" aria-hidden="true">2</span><div><h3>Save or print</h3><p>Save the completed form, then reopen it to verify that your information and signature have been retained. You can also print it.</p></div></li>
-            <li><span class="step-number" aria-hidden="true">3</span><div><h3>Return by email</h3><p>Attach the saved, completed PDF to an email and send it to Cat Eye Outfitter.</p></div></li>
-          </ol>
-          <a class="email-link" href="mailto:cateyeoutfitter@cateyeoutfitter.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>cateyeoutfitter@cateyeoutfitter.com</span></a>
-          <div class="secure-note"><strong>Security and reservation confirmation</strong><span class="warning">Do not send your complete credit card number or security code by email.</span> Credit card information will be obtained separately through a secure method. Your reservation is not secured until the completed agreement has been received and the credit card preauthorization has been successfully processed.</div>
-        </div>
-      </section>
-      <div class="cancel-contact"><h2>Questions about your reservation?</h2><p>Speak directly with Cat Eye Outfitter.</p><a class="contact-phone" href="tel:1-888-228-3933">1-888-228-3933</a><a href="mailto:cateyeoutfitter@cateyeoutfitter.com">cateyeoutfitter@cateyeoutfitter.com</a></div>
-    </aside>
-  </div>
+      </div>
+    </div>
+  </section>
 </main>
   <footer>
     <div class="in foot">
@@ -3239,9 +3349,96 @@
       });
       matchMedia('(max-width:1200px)').addEventListener('change', closeNav);
 
-      const bar = $('body > header'), hero = $('.cancel-hero');
+      const bar = $('body > header'), hero = $('.cx-hero');
       const tintBar = () => bar.classList.toggle('tint', hero.getBoundingClientRect().bottom > 80);
       addEventListener('scroll', tintBar, { passive: true }); addEventListener('resize', tintBar); tintBar();
+
+      // Authorization form: sends the fields to send-authorization.php, which emails them.
+      const form = $('#auth-form'), statusBox = $('#auth-status'), submit = $('.auth-submit');
+      const today = new Date();
+      form.date_signed.value = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+      const setError = (input, message) => {
+        const box = document.getElementById(input.id + '-error');
+        box.textContent = message; box.hidden = !message;
+        if (message) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      };
+      const showStatus = message => { statusBox.textContent = message; statusBox.hidden = !message; };
+      const clearError = e => { if (e.target.matches('[aria-invalid]')) setError(e.target, ''); };
+      form.addEventListener('input', clearError); form.addEventListener('change', clearError);
+      form.noValidate = true;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (submit.disabled) return;
+        showStatus('');
+        const inputs = [...form.querySelectorAll('[required]')];
+        inputs.forEach(input => setError(input, input.validity.valueMissing ? (input.type === 'checkbox' ? 'Tick the box to agree to the terms.' : 'This field is required.')
+          : input.id === 'card_last_four_digits' && !input.validity.valid ? 'Enter only the last four digits.' : input.validationMessage));
+        const firstBad = () => inputs.find(input => input.hasAttribute('aria-invalid'));
+        if (firstBad()) { firstBad().focus(); return; }
+        submit.disabled = true; submit.textContent = 'Sending...';
+        try {
+          const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          const result = await response.json();
+          if (result.ok === true) {
+            form.hidden = true; form.reset();
+            $('#auth-success p').textContent = result.message; $('#auth-success').hidden = false; $('#auth-success').focus();
+            return;
+          }
+          inputs.forEach(input => setError(input, result.errors[input.name] || ''));
+          showStatus(result.message);
+          if (firstBad()) firstBad().focus();
+        } catch {
+          showStatus('We could not confirm that your form was sent. Please call 1-888-228-3933 or email cateyeoutfitter@cateyeoutfitter.com.');
+        } finally {
+          submit.disabled = false; submit.textContent = 'Send authorization';
+        }
+      });
+
+      // Spruce treeline above the footer, the same one as on the homepage.
+      (() => {
+        if (!document.createElement('canvas').getContext) return;
+        let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }, rr = (a, b) => a + rnd() * (b - a);
+        const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c };
+        const SW = 190, SH = 460;
+        /* One spruce as two masks: the whole tree, and only the needles that catch light */
+        const spruce = () => {
+          const body = mk(SW, SH), lit = mk(SW, SH), b = body.getContext('2d'), l = lit.getContext('2d'), cx0 = SW / 2, lean = rr(-5, 5), slim = rr(.62, 1), bare = rr(.90, .97), full = rr(.78, 1.05);
+          b.strokeStyle = b.fillStyle = '#000'; l.strokeStyle = '#000'; b.lineCap = l.lineCap = 'round';
+          const X = t => cx0 + lean * (1 - t) + Math.sin(t * 5 + lean) * 1.2;
+          b.beginPath(); b.moveTo(X(0), 2); b.lineTo(cx0 + 4.5, SH); b.lineTo(cx0 - 4.5, SH); b.fill();
+          /* dense inner foliage, so the sky does not show through the middle */
+          b.globalAlpha = .86; for (const side of [-1, 1]) { b.beginPath(); b.moveTo(X(0), 6); for (let t = .03; t < bare; t += .016) b.lineTo(X(t) + side * (1.5 + Math.pow(t, .82) * 80 * slim * full * rr(.30, .66)), t * SH + rr(0, 9)); b.lineTo(cx0, bare * SH); b.fill() } b.globalAlpha = 1;
+          for (let t = .018; t < bare; t += rr(.008, .0145) * (1 + t * .5)) for (const side of [-1, 1]) {
+            if (rnd() < .07) continue;
+            const y0 = t * SH, len = (3 + Math.pow(t, .82) * 80 * slim) * rr(.55, 1.12) * full, drop = len * rr(.16, .42) + t * 5, up = len * rr(.02, .12), n = Math.max(3, Math.round(len / 3.1));
+            let px = X(t), py = y0;
+            for (let i = 1; i <= n; i++) {
+              const s = i / n, x = X(t) + side * len * s, y = y0 - up * Math.sin(s * 2.2) + drop * s * s;
+              b.lineWidth = 3 * (1 - s) + 1.3; b.beginPath(); b.moveTo(px, py); b.lineTo(x, y); b.stroke();
+              /* hanging needles */
+              for (let k = 0; k < 4; k++) { const nl = rr(3, 9.5) * (1 - s * .45) * (.45 + t * .75), a = rr(.15, 1.15) * side; b.lineWidth = rr(1.1, 2.3); b.beginPath(); b.moveTo(x, y); b.lineTo(x + Math.sin(a) * nl, y + Math.cos(a) * nl); b.stroke() }
+              if (rnd() < (side > 0 ? .62 : .26) * (.35 + s * .65)) { l.globalAlpha = rr(.25, .8) * (side > 0 ? 1 : .6); l.lineWidth = rr(1.3, 3); l.beginPath(); l.moveTo(px, py - .8); l.lineTo(x + side * rr(0, 2.4), y - .8 + rr(0, 1.6)); l.stroke() }
+              px = x; py = y
+            }
+          }
+          return { body, lit }
+        };
+        const kinds = Array.from({ length: 9 }, spruce);
+        const tint = (m, col) => { const c = mk(SW, SH), g = c.getContext('2d'); g.drawImage(m, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, SW, SH); return c };
+        const edge = mk(1, 1); edge.className = 'shore-trees'; edge.setAttribute('aria-hidden', 'true'); $('footer').prepend(edge);
+        const plantEdge = () => {
+          const W = edge.clientWidth, H = edge.clientHeight; if (!W || edge.dataset.w === W + 'x' + H) return; edge.dataset.w = W + 'x' + H;
+          const k = Math.min(devicePixelRatio || 1, 2), g = (edge.width = Math.round(W * k), edge.height = Math.round(H * k), edge.getContext('2d')); g.scale(k, k); g.imageSmoothingQuality = 'high'; seed = 4243;
+          for (const [col, min, max, gap, base, p] of [['#1f6d8c', .5, .82, .075, .2, .3], ['#0a3352', .4, .78, .12, .11, 2.4], ['#010937', .3, .97, .15, .05, 4.6]]) {
+            const set = kinds.map(q => tint(q.body, col)); g.fillStyle = col; g.fillRect(0, H * (1 - base), W, H);
+            for (let x = -10; x < W + 20; x += H * gap * rr(.4, 1.7)) {
+              const m = Math.sin(x / H * .62 + p) * .5 + .5, th = H * (min + (max - min) * Math.min(1, m * .6 + rnd() * .5)) * (rnd() < .22 ? .5 : 1), tw = th * SW / SH * rr(.95, 1.2);
+              g.drawImage(set[Math.floor(rnd() * set.length)], x - tw / 2, H * (1 - base * .5) - th, tw, th)
+            }
+          }
+        };
+        let tt; setTimeout(plantEdge, 0); addEventListener('resize', () => { clearTimeout(tt); tt = setTimeout(plantEdge, 200) });
+      })();
   }
 </script>
 </body>
